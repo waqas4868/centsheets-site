@@ -6,16 +6,28 @@
 <title>Privacy — CentSheets</title>
 <meta name="description" content="CentSheets privacy information (test build).">
 <style>
+:root{
+--green:#1F5436;--green-deep:#14351F;--green-link:#1F6F43;
+--cream:#FAF7F0;--ink:#22302A;--muted:#5A6B5E;--line:#E4DCC9;--card:#FFFFFF;--focus:#2E7D4F;
+--shadow-sm:0 1px 2px rgba(20,53,31,.06),0 6px 16px -8px rgba(20,53,31,.14);
+--r-lg:20px}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1c2b21;background:#f7f5ef;line-height:1.55}
-a{color:#1F6F43}
-.wrap{max-width:760px;margin:0 auto;padding:0 18px}
-header.site{background:#fff;border-bottom:1px solid #ddd6c4}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+a{color:var(--green-link)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
-.logo{font-weight:800;font-size:22px;color:#17301F;text-decoration:none}
-.logo span{color:#1F6F43}
-h1{font-size:28px;color:#17301F}
-footer.site{border-top:1px solid #ddd6c4;margin-top:36px;padding:18px 0 28px;font-size:14px;color:#5a6b5e;background:#fff}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--green-deep);text-decoration:none}
+.logo span{color:var(--green-link)}
+header.site nav a{text-decoration:none;font-size:15px;font-weight:600;color:var(--ink)}
+header.site nav a:hover{color:var(--green-link);text-decoration:underline}
+main .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:30px 32px;margin:36px 0 8px}
+h1{font-size:clamp(1.7rem,4vw,2.1rem);letter-spacing:-.01em;color:var(--green-deep);margin:0 0 14px}
+.card p{margin:0 0 14px}
+.card p:last-child{margin-bottom:0}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 30px;font-size:14px;color:var(--muted);background:#fff}
+@media (max-width:560px){main .card{padding:22px 20px}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W3KSG76LVM"></script>
@@ -25,16 +37,18 @@ footer.site{border-top:1px solid #ddd6c4;margin-top:36px;padding:18px 0 28px;fon
 <header class="site">
   <div class="wrap">
     <a class="logo" href="index.html">Cent<span>Sheets</span></a>
-    <a href="index.html">Home</a>
+    <nav><a href="index.html">Home</a></nav>
   </div>
 </header>
 <main class="wrap">
+  <div class="card">
   <h1>Privacy</h1>
   <p><b>Test-build notice:</b> CentSheets is currently a test build. This page is a short stub and will be replaced with a full privacy policy before the site launches publicly.</p>
   <p><b>What this site collects right now:</b> anonymous visit statistics through Google Analytics (see below). The email forms on this site are placeholders — they are disabled, and they do not collect, store or send any information. There is no account system and no checkout on this site.</p>
   <p><b>Your spreadsheets:</b> templates are files you copy into your own Google Drive or download to your own computer. Your numbers stay in your files; CentSheets never receives them.</p>
   <p><b>Analytics:</b> this site uses Google Analytics 4 to understand which pages and templates people use. Google Analytics sets cookies (such as _ga) and records visits, pages viewed and approximate location (country/city) — it does not tell us who you are, and we do not use it for advertising. If you open a template, Google Sheets applies Google's own privacy policy to that copy.</p>
   <p>Questions about this page can be raised through the contact details that will be published here at launch.</p>
+  </div>
 </main>
 <footer class="site">
   <div class="wrap">CentSheets (test build) · <a href="index.html">Home</a></div>

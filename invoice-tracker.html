@@ -6,53 +6,87 @@
 <title>Small Business Invoice Tracker Template for Google Sheets (Free) — CentSheets</title>
 <meta name="description" content="Free small business invoice tracker template for Google Sheets and Excel. Log invoices, track partial payments, and see paid, open and overdue totals automatically.">
 <style>
+:root{
+--green:#1F5436;--green-deep:#14351F;--green-link:#1F6F43;--green-hover:#185A36;
+--cream:#FAF7F0;--ink:#22302A;--muted:#5A6B5E;--line:#E4DCC9;--card:#FFFFFF;--tint:#EDF5EA;--focus:#2E7D4F;
+--accent:#1F5436;--accent-tint:#EDF5EA;--accent-line:#D8E6D2;
+--shadow-sm:0 1px 2px rgba(20,53,31,.06),0 6px 16px -8px rgba(20,53,31,.14);
+--shadow-lg:0 2px 4px rgba(20,53,31,.05),0 24px 48px -16px rgba(20,53,31,.28);
+--r-lg:20px;--r-md:16px;--r-sm:12px}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1c2b21;background:#f7f5ef;line-height:1.55}
-a{color:#1F6F43}
-.wrap{max-width:1020px;margin:0 auto;padding:0 18px}
-header.site{background:#fff;border-bottom:1px solid #ddd6c4}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+a{color:var(--green-link)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:8px}
-.logo{font-weight:800;font-size:22px;color:#17301F;text-decoration:none}
-.logo span{color:#1F6F43}
-nav a{margin-left:16px;text-decoration:none;font-size:15px}
-nav a:hover{text-decoration:underline}
-.hero{padding:28px 0 4px}
-.cluster{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1F6F43;margin:0 0 6px}
-h1{font-size:32px;line-height:1.15;margin:0 0 8px;color:#17301F}
-h2{font-size:23px;color:#17301F;margin:30px 0 8px}
-.lede{font-size:17px;max-width:660px;margin:0 0 16px}
-.btn{display:inline-block;background:#1F6F43;color:#fff;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px}
-.btn:hover{background:#185a36}
-.cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:16px 0 4px}
-.sheet{background:#fff;border:1px solid #c9d4c6;border-radius:10px;overflow:hidden;box-shadow:0 8px 28px rgba(23,48,31,.12);margin:14px 0 6px}
-.sheet .bar{background:#EDF5EA;padding:8px 12px;font-size:13px;font-weight:700;color:#1F6F43;border-bottom:1px solid #dbe5d8}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--green-deep);text-decoration:none}
+.logo span{color:var(--green-link)}
+nav a{margin-left:18px;text-decoration:none;font-size:15px;font-weight:600;color:var(--ink)}
+nav a:hover{color:var(--green-link);text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:44px 0 8px}
+.cluster{display:inline-block;background:var(--accent-tint);color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin:0 0 16px}
+h1{font-size:clamp(1.85rem,4.2vw,2.55rem);line-height:1.14;letter-spacing:-.015em;margin:0 0 12px;color:var(--green-deep)}
+h2{font-size:clamp(1.4rem,3vw,1.7rem);letter-spacing:-.01em;color:var(--green-deep);margin:0 0 10px}
+.lede{font-size:17.5px;color:#37463C;max-width:600px;margin:0 0 20px}
+.btn{display:inline-block;background:var(--green);color:#fff;padding:13px 26px;border-radius:var(--r-sm);text-decoration:none;font-weight:700;font-size:16px;box-shadow:var(--shadow-sm);transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+.btn:hover{background:var(--green-hover);transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+.btn.white{background:#fff;color:var(--green);box-shadow:var(--shadow-sm)}
+.btn.white:hover{background:var(--tint)}
+.cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0 4px}
+.hero-media{margin:0}
+.hero-media img{display:block;width:100%;height:100%;max-height:500px;object-fit:cover;object-position:top;border-radius:var(--r-lg);box-shadow:var(--shadow-lg)}
+section.block{padding:30px 0 4px;max-width:820px}
+section.block.wide{max-width:none}
+.sheet{background:#fff;border:1px solid #c9d4c6;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-lg);margin:18px 0 8px}
+.sheet .bar{background:#EDF5EA;padding:10px 14px;font-size:13px;font-weight:700;color:#1F6F43;border-bottom:1px solid #dbe5d8}
 .sheet table{border-collapse:collapse;width:100%;font-size:14px}
-.sheet th{background:#1F6F43;color:#fff;text-align:left;padding:8px 10px;font-weight:600;white-space:nowrap}
-.sheet td{border-top:1px solid #e3e8e0;padding:7px 10px;white-space:nowrap}
+.sheet th{background:#1F6F43;color:#fff;text-align:left;padding:9px 12px;font-weight:600;white-space:nowrap}
+.sheet td{border-top:1px solid #e3e8e0;padding:8px 12px;white-space:nowrap}
 .sheet tr.total td{font-weight:700;background:#EDF5EA}
 .pill{display:inline-block;padding:1px 9px;border-radius:20px;font-size:12px;font-weight:700}
 .pill.paid{background:#dcefe0;color:#1F6F43}
 .pill.open{background:#fdf0d3;color:#8a6d1a}
 .pill.over{background:#fbe0e0;color:#a02c2c}
-.caption{font-size:13px;color:#5a6b5e;margin:4px 0 0}
-ol.howto{padding-left:20px;max-width:720px}
-ol.howto li{margin-bottom:10px}
-.quote{background:#fff;border-left:4px solid #1F6F43;padding:10px 14px;font-size:15px;max-width:720px}
-ul.inside{max-width:720px;padding-left:20px}
-ul.inside li{margin-bottom:6px}
-.getbox{background:#fff;border:2px solid #1F6F43;border-radius:12px;padding:22px;margin:26px 0;max-width:720px}
-.getbox h2{margin-top:0}
-.optin{background:#fff;border:1px dashed #1F6F43;border-radius:12px;padding:16px 18px;margin:22px 0;max-width:560px}
+.caption{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.howto-wrap{counter-reset:step}
+ol.howto{list-style:none;padding:0;margin:16px 0 0;max-width:820px}
+ol.howto li{counter-increment:step;position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px 18px 74px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+ol.howto li::before{content:counter(step);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.quote{background:#fff;border-left:4px solid var(--accent);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:14px 18px;font-size:15.5px;max-width:820px;margin:0 0 14px 74px;box-shadow:var(--shadow-sm)}
+ul.inside{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;max-width:1000px}
+ul.inside li{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;display:flex;gap:12px;box-shadow:var(--shadow-sm);font-size:15.5px}
+.check{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-tint);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px}
+.cta-band{background:var(--accent-tint);border:1px solid var(--accent-line);border-radius:var(--r-lg);padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0 4px;max-width:1000px}
+.cta-band p{margin:0;font-weight:600;color:var(--green-deep)}
+.getbox{background:linear-gradient(135deg,#1F5436,#14351F);border-radius:var(--r-lg);padding:30px;margin:30px 0;max-width:820px;color:#EAF3EA;box-shadow:var(--shadow-lg)}
+.getbox h2{color:#fff;margin-top:0}
+.getbox .note{color:#C4D8C6}
+.optin{background:var(--card);border:1px dashed var(--green);border-radius:var(--r-lg);padding:20px 22px;margin:24px 0;max-width:560px;box-shadow:var(--shadow-sm)}
 .optin label{font-weight:700;display:block;margin-bottom:8px}
 .optin .row{display:flex;gap:8px;flex-wrap:wrap}
-.optin input{flex:1;min-width:200px;padding:10px;border:1px solid #b7c9b1;border-radius:8px;font-size:15px}
-.optin button{background:#1F6F43;color:#fff;border:0;padding:10px 18px;border-radius:8px;font-weight:700}
-.optin small{display:block;margin-top:8px;color:#5a6b5e}
-.faq{max-width:720px}
-.faq p{margin:0 0 12px}
-footer.site{border-top:1px solid #ddd6c4;margin-top:36px;padding:18px 0 28px;font-size:14px;color:#5a6b5e;background:#fff}
-.note{font-size:14px;color:#5a6b5e}
+.optin input{flex:1;min-width:200px;padding:11px;border:1px solid #b7c9b1;border-radius:var(--r-sm);font-size:15px}
+.optin button{background:var(--green);color:#fff;border:0;padding:11px 18px;border-radius:var(--r-sm);font-weight:700}
+.optin small{display:block;margin-top:8px;color:var(--muted)}
+.faq{max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.faq summary{font-weight:700;cursor:pointer;color:var(--green-deep);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;font-weight:800;color:var(--accent);line-height:1}
+.faq details[open ] summary::after{content:"–"}
+.faq details p{margin:10px 0 2px;color:#37463C}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 30px;font-size:14px;color:var(--muted);background:#fff}
+.note{font-size:14px;color:var(--muted)}
 .tablewrap{overflow-x:auto}
+@media (max-width:860px){
+.hero{grid-template-columns:1fr;gap:26px;padding:32px 0 4px}
+.hero-media img{max-height:420px}
+.quote{margin-left:0}
+nav a{margin-left:12px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{transition:none!important}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W3KSG76LVM"></script>
@@ -72,10 +106,21 @@ footer.site{border-top:1px solid #ddd6c4;margin-top:36px;padding:18px 0 28px;fon
 
 <main class="wrap">
   <section class="hero">
-    <p class="cluster">Small business · Bookkeeping</p>
-    <h1>Small Business Invoice Tracker Template for Google Sheets</h1>
-    <p class="lede">One simple log for every invoice you send — what you billed, what has been paid, what is still owed, and what is overdue. The balance and status columns calculate themselves, including partial payments.</p>
+    <div>
+      <p class="cluster">Small business · Bookkeeping</p>
+      <h1>Small Business Invoice Tracker Template for Google Sheets</h1>
+      <p class="lede">One simple log for every invoice you send — what you billed, what has been paid, what is still owed, and what is overdue. The balance and status columns calculate themselves, including partial payments.</p>
+      <div class="cta-row">
+        <a class="btn" href="#get-template">Get the free invoice tracker</a>
+        <span class="note">Google Sheets + Excel · Free · Yours to keep</span>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <img src="images/invoice-problem.jpg" width="1200" height="1800" fetchpriority="high" alt="Freelancer at her desk looking overwhelmed by a stack of unpaid invoices beside her laptop">
+    </figure>
+  </section>
 
+  <section class="block wide">
     <div class="sheet" role="img" aria-label="Preview of the free invoice tracker template showing example invoices with paid, open and overdue statuses">
       <div class="bar">Invoices — preview of the free template</div>
       <div class="tablewrap">
@@ -90,11 +135,6 @@ footer.site{border-top:1px solid #ddd6c4;margin-top:36px;padding:18px 0 28px;fon
     </div>
     <p class="caption">Preview of the actual free template, with its example rows. Statuses update automatically from the dates and amounts.</p>
 
-    <div class="cta-row">
-      <a class="btn" href="#get-template">Get the free invoice tracker</a>
-      <span class="note">Google Sheets + Excel · Free · Yours to keep</span>
-    </div>
-
     <!-- PLACEHOLDER: email opt-in is not wired to any provider in this test build. -->
     <form class="optin" action="#" method="get">
       <label for="inv-email">Email me new free small-business templates</label>
@@ -106,44 +146,59 @@ footer.site{border-top:1px solid #ddd6c4;margin-top:36px;padding:18px 0 28px;fon
     </form>
   </section>
 
-  <section>
+  <section class="block">
     <h2>One small action: the 2-minute weekly invoice check</h2>
     <p>A tracker only helps if you look at it. Once a week, do this:</p>
+    <div class="howto-wrap">
     <ol class="howto">
       <li><b>Open the tracker and read the Status column.</b> Anything marked <b>Overdue</b> is money a client owes you past its due date.</li>
       <li><b>Send one polite reminder for the oldest overdue invoice today.</b> Short and factual works best:</li>
     </ol>
     <p class="quote">“Hi [name] — a friendly reminder that invoice INV-1002 for $780.00 was due on [date]. Could you let me know when payment is on its way? Thank you!”</p>
-    <ol class="howto" start="3">
+    <ol class="howto">
       <li><b>Log part-payments the moment they arrive.</b> Type what actually arrived into <i>Amount Paid</i> — the Balance column subtracts it for you, so a half-paid invoice never looks fully paid.</li>
     </ol>
+    </div>
     <p class="note">That is the whole habit: check, remind, log. Two minutes, once a week, and “who owes me what?” is never a guessing game again.</p>
   </section>
 
-  <section>
+  <section class="block wide">
     <h2>What’s inside the free template</h2>
     <ul class="inside">
-      <li><b>Invoices tab</b> — invoice number, issue date, due date, client, description, amount due and amount paid, with room for 100 invoices.</li>
-      <li><b>Automatic Balance column</b> — amount due minus amount paid, correct for partial payments.</li>
-      <li><b>Automatic Status column</b> — Paid, Open or Overdue, worked out from the balance and the due date.</li>
-      <li><b>Summary tab</b> — total invoiced, total collected, outstanding balance, overdue amount, and counts of paid / open / overdue invoices.</li>
-      <li><b>Read me tab</b> — plain-English instructions inside the file.</li>
-      <li>Example rows are marked “(example)” so you can see it working — delete them and start with your own.</li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Invoices tab</b> — invoice number, issue date, due date, client, description, amount due and amount paid, with room for 100 invoices.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Automatic Balance column</b> — amount due minus amount paid, correct for partial payments.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Automatic Status column</b> — Paid, Open or Overdue, worked out from the balance and the due date.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Summary tab</b> — total invoiced, total collected, outstanding balance, overdue amount, and counts of paid / open / overdue invoices.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Read me tab</b> — plain-English instructions inside the file.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span>Example rows are marked “(example)” so you can see it working — delete them and start with your own.</span></li>
     </ul>
+    <div class="cta-band">
+      <p>Google Sheets + Excel · Free · Yours to keep</p>
+      <a class="btn" href="#get-template">Get the free invoice tracker</a>
+    </div>
   </section>
 
   <section class="getbox" id="get-template">
     <h2>Get the free invoice tracker</h2>
     <p>The button below will open the template as a Google Sheets file you can copy to your own Drive (an Excel .xlsx version is included). It is the free CentSheets version: the invoice log plus the summary tab.</p>
-    <a class="btn" href="https://docs.google.com/spreadsheets/d/1QETajkxI4zkJY85GP_WUzgSjc-r7VIezlPZDQMNefuc/copy" target="_blank" rel="noopener">Get my free copy (Google Sheets)</a>
+    <a class="btn white" href="https://docs.google.com/spreadsheets/d/1QETajkxI4zkJY85GP_WUzgSjc-r7VIezlPZDQMNefuc/copy" target="_blank" rel="noopener">Get my free copy (Google Sheets)</a>
     <p class="note">Opens Google Sheets — Google will ask you to sign in so the copy saves to your own Drive. This page itself does not collect any information.</p>
   </section>
 
   <section class="faq">
     <h2>Quick questions</h2>
-    <p><b>Does it work in Excel as well as Google Sheets?</b><br>Yes. The same file opens in both, and the formulas are standard ones (SUM, SUMIF, COUNTIF, IF) that work in either.</p>
-    <p><b>Does it send invoices or payment reminders for me?</b><br>No — it is a tracker, not invoicing software. You send the invoice your usual way; this sheet keeps the record of who has paid and who has not.</p>
-    <p><b>What if a client pays in two parts?</b><br>Add the second payment to the same row’s Amount Paid. The balance drops to zero and the status flips to Paid on its own.</p>
+    <details>
+      <summary>Does it work in Excel as well as Google Sheets?</summary>
+      <p>Yes. The same file opens in both, and the formulas are standard ones (SUM, SUMIF, COUNTIF, IF) that work in either.</p>
+    </details>
+    <details>
+      <summary>Does it send invoices or payment reminders for me?</summary>
+      <p>No — it is a tracker, not invoicing software. You send the invoice your usual way; this sheet keeps the record of who has paid and who has not.</p>
+    </details>
+    <details>
+      <summary>What if a client pays in two parts?</summary>
+      <p>Add the second payment to the same row’s Amount Paid. The balance drops to zero and the status flips to Paid on its own.</p>
+    </details>
   </section>
 </main>
 

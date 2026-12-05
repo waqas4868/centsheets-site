@@ -6,48 +6,81 @@
 <title>Expense &amp; Bookkeeping Spreadsheet for Freelancers and Small Business (Free) — CentSheets</title>
 <meta name="description" content="Free expense tracker and bookkeeping spreadsheet for freelancers and small business: log expenses by category, log income, and get an automatic monthly summary in Google Sheets or Excel.">
 <style>
+:root{
+--green:#1F5436;--green-deep:#14351F;--green-link:#1F6F43;--green-hover:#185A36;
+--cream:#FAF7F0;--ink:#22302A;--muted:#5A6B5E;--line:#E4DCC9;--card:#FFFFFF;--tint:#EDF5EA;--focus:#2E7D4F;
+--accent:#1F5436;--accent-tint:#EDF5EA;--accent-line:#D8E6D2;
+--shadow-sm:0 1px 2px rgba(20,53,31,.06),0 6px 16px -8px rgba(20,53,31,.14);
+--shadow-lg:0 2px 4px rgba(20,53,31,.05),0 24px 48px -16px rgba(20,53,31,.28);
+--r-lg:20px;--r-md:16px;--r-sm:12px}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1c2b21;background:#f7f5ef;line-height:1.55}
-a{color:#1F6F43}
-.wrap{max-width:1020px;margin:0 auto;padding:0 18px}
-header.site{background:#fff;border-bottom:1px solid #ddd6c4}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+a{color:var(--green-link)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:8px}
-.logo{font-weight:800;font-size:22px;color:#17301F;text-decoration:none}
-.logo span{color:#1F6F43}
-nav a{margin-left:16px;text-decoration:none;font-size:15px}
-nav a:hover{text-decoration:underline}
-.hero{padding:28px 0 4px}
-.cluster{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1F6F43;margin:0 0 6px}
-h1{font-size:32px;line-height:1.15;margin:0 0 8px;color:#17301F}
-h2{font-size:23px;color:#17301F;margin:30px 0 8px}
-.lede{font-size:17px;max-width:660px;margin:0 0 16px}
-.btn{display:inline-block;background:#1F6F43;color:#fff;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px}
-.btn:hover{background:#185a36}
-.cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:16px 0 4px}
-.sheet{background:#fff;border:1px solid #c9d4c6;border-radius:10px;overflow:hidden;box-shadow:0 8px 28px rgba(23,48,31,.12);margin:14px 0 6px}
-.sheet .bar{background:#EDF5EA;padding:8px 12px;font-size:13px;font-weight:700;color:#1F6F43;border-bottom:1px solid #dbe5d8}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--green-deep);text-decoration:none}
+.logo span{color:var(--green-link)}
+nav a{margin-left:18px;text-decoration:none;font-size:15px;font-weight:600;color:var(--ink)}
+nav a:hover{color:var(--green-link);text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:44px 0 8px}
+.cluster{display:inline-block;background:var(--accent-tint);color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin:0 0 16px}
+h1{font-size:clamp(1.85rem,4.2vw,2.55rem);line-height:1.14;letter-spacing:-.015em;margin:0 0 12px;color:var(--green-deep)}
+h2{font-size:clamp(1.4rem,3vw,1.7rem);letter-spacing:-.01em;color:var(--green-deep);margin:0 0 10px}
+.lede{font-size:17.5px;color:#37463C;max-width:600px;margin:0 0 20px}
+.btn{display:inline-block;background:var(--green);color:#fff;padding:13px 26px;border-radius:var(--r-sm);text-decoration:none;font-weight:700;font-size:16px;box-shadow:var(--shadow-sm);transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+.btn:hover{background:var(--green-hover);transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+.btn.white{background:#fff;color:var(--green);box-shadow:var(--shadow-sm)}
+.btn.white:hover{background:var(--tint)}
+.cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0 4px}
+.hero-media{margin:0}
+.hero-media img{display:block;width:100%;height:100%;max-height:500px;object-fit:cover;border-radius:var(--r-lg);box-shadow:var(--shadow-lg)}
+section.block{padding:30px 0 4px;max-width:820px}
+section.block.wide{max-width:none}
+.sheet{background:#fff;border:1px solid #c9d4c6;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-lg);margin:18px 0 8px}
+.sheet .bar{background:#EDF5EA;padding:10px 14px;font-size:13px;font-weight:700;color:#1F6F43;border-bottom:1px solid #dbe5d8}
 .sheet table{border-collapse:collapse;width:100%;font-size:14px}
-.sheet th{background:#1F6F43;color:#fff;text-align:left;padding:8px 10px;font-weight:600;white-space:nowrap}
-.sheet td{border-top:1px solid #e3e8e0;padding:7px 10px;white-space:nowrap}
+.sheet th{background:#1F6F43;color:#fff;text-align:left;padding:9px 12px;font-weight:600;white-space:nowrap}
+.sheet td{border-top:1px solid #e3e8e0;padding:8px 12px;white-space:nowrap}
 .sheet tr.total td{font-weight:700;background:#EDF5EA}
-.caption{font-size:13px;color:#5a6b5e;margin:4px 0 0}
-ol.howto{padding-left:20px;max-width:720px}
-ol.howto li{margin-bottom:10px}
-ul.inside{max-width:720px;padding-left:20px}
-ul.inside li{margin-bottom:6px}
-.getbox{background:#fff;border:2px solid #1F6F43;border-radius:12px;padding:22px;margin:26px 0;max-width:720px}
-.getbox h2{margin-top:0}
-.optin{background:#fff;border:1px dashed #1F6F43;border-radius:12px;padding:16px 18px;margin:22px 0;max-width:560px}
+.caption{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.howto-wrap{counter-reset:step}
+ol.howto{list-style:none;padding:0;margin:16px 0 0;max-width:820px}
+ol.howto li{counter-increment:step;position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px 18px 74px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+ol.howto li::before{content:counter(step);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+ul.inside{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;max-width:1000px}
+ul.inside li{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;display:flex;gap:12px;box-shadow:var(--shadow-sm);font-size:15.5px}
+.check{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-tint);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px}
+.cta-band{background:var(--accent-tint);border:1px solid var(--accent-line);border-radius:var(--r-lg);padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0 4px;max-width:1000px}
+.cta-band p{margin:0;font-weight:600;color:var(--green-deep)}
+.getbox{background:linear-gradient(135deg,#1F5436,#14351F);border-radius:var(--r-lg);padding:30px;margin:30px 0;max-width:820px;color:#EAF3EA;box-shadow:var(--shadow-lg)}
+.getbox h2{color:#fff;margin-top:0}
+.getbox .note{color:#C4D8C6}
+.optin{background:var(--card);border:1px dashed var(--green);border-radius:var(--r-lg);padding:20px 22px;margin:24px 0;max-width:560px;box-shadow:var(--shadow-sm)}
 .optin label{font-weight:700;display:block;margin-bottom:8px}
 .optin .row{display:flex;gap:8px;flex-wrap:wrap}
-.optin input{flex:1;min-width:200px;padding:10px;border:1px solid #b7c9b1;border-radius:8px;font-size:15px}
-.optin button{background:#1F6F43;color:#fff;border:0;padding:10px 18px;border-radius:8px;font-weight:700}
-.optin small{display:block;margin-top:8px;color:#5a6b5e}
-.faq{max-width:720px}
-.faq p{margin:0 0 12px}
-footer.site{border-top:1px solid #ddd6c4;margin-top:36px;padding:18px 0 28px;font-size:14px;color:#5a6b5e;background:#fff}
-.note{font-size:14px;color:#5a6b5e}
+.optin input{flex:1;min-width:200px;padding:11px;border:1px solid #b7c9b1;border-radius:var(--r-sm);font-size:15px}
+.optin button{background:var(--green);color:#fff;border:0;padding:11px 18px;border-radius:var(--r-sm);font-weight:700}
+.optin small{display:block;margin-top:8px;color:var(--muted)}
+.faq{max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.faq summary{font-weight:700;cursor:pointer;color:var(--green-deep);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;font-weight:800;color:var(--accent);line-height:1}
+.faq details[open ] summary::after{content:"–"}
+.faq details p{margin:10px 0 2px;color:#37463C}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 30px;font-size:14px;color:var(--muted);background:#fff}
+.note{font-size:14px;color:var(--muted)}
 .tablewrap{overflow-x:auto}
+@media (max-width:860px){
+.hero{grid-template-columns:1fr;gap:26px;padding:32px 0 4px}
+.hero-media img{max-height:420px}
+nav a{margin-left:12px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{transition:none!important}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W3KSG76LVM"></script>
@@ -67,10 +100,21 @@ footer.site{border-top:1px solid #ddd6c4;margin-top:36px;padding:18px 0 28px;fon
 
 <main class="wrap">
   <section class="hero">
-    <p class="cluster">Freelancers · Bookkeeping</p>
-    <h1>Expense &amp; Bookkeeping Spreadsheet for Freelancers and Small Business</h1>
-    <p class="lede">A simple bookkeeping sheet that keeps up with you: log each expense with a category, log each payment you receive, and the monthly summary — income, expenses and net, by month and by category — builds itself.</p>
+    <div>
+      <p class="cluster">Freelancers · Bookkeeping</p>
+      <h1>Expense &amp; Bookkeeping Spreadsheet for Freelancers and Small Business</h1>
+      <p class="lede">A simple bookkeeping sheet that keeps up with you: log each expense with a category, log each payment you receive, and the monthly summary — income, expenses and net, by month and by category — builds itself.</p>
+      <div class="cta-row">
+        <a class="btn" href="#get-template">Get the free bookkeeping sheet</a>
+        <span class="note">Google Sheets + Excel · Free · Yours to keep</span>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <img src="images/bookkeeping-desk.jpg" width="1200" height="1500" fetchpriority="high" alt="Flat-lay bookkeeping desk with an open ledger notebook, a calculator, a pen and a stack of receipts on deep green linen">
+    </figure>
+  </section>
 
+  <section class="block wide">
     <div class="sheet" role="img" aria-label="Preview of the free bookkeeping sheet monthly summary showing example income, expenses and net by month">
       <div class="bar">Monthly Summary — preview of the free template</div>
       <div class="tablewrap">
@@ -84,11 +128,6 @@ footer.site{border-top:1px solid #ddd6c4;margin-top:36px;padding:18px 0 28px;fon
     </div>
     <p class="caption">Preview of the actual free template, with its example rows. The summary recalculates from your Expenses and Income tabs — change the year in one cell and the whole table follows.</p>
 
-    <div class="cta-row">
-      <a class="btn" href="#get-template">Get the free bookkeeping sheet</a>
-      <span class="note">Google Sheets + Excel · Free · Yours to keep</span>
-    </div>
-
     <!-- PLACEHOLDER: email opt-in is not wired to any provider in this test build. -->
     <form class="optin" action="#" method="get">
       <label for="bk-email">Email me new free bookkeeping templates</label>
@@ -100,41 +139,56 @@ footer.site{border-top:1px solid #ddd6c4;margin-top:36px;padding:18px 0 28px;fon
     </form>
   </section>
 
-  <section>
+  <section class="block">
     <h2>One small action: categorize every expense the day it happens</h2>
     <p>Bookkeeping gets hard when a month of receipts lands at once. This 60-second habit keeps it easy:</p>
+    <div class="howto-wrap">
     <ol class="howto">
       <li><b>When you spend, add one row the same day.</b> Date, what it was, the amount — and pick a category from the sheet’s fixed list (Advertising, Software &amp; Subscriptions, Office Supplies, Travel, Professional Services, and eight more common small-business groupings).</li>
       <li><b>Always pick from the list — never invent a new category mid-month.</b> The category cell has a dropdown for exactly this reason. “Software” one month and “Apps” the next splits one cost into two and your summary stops telling the truth.</li>
       <li><b>At month end, read the “Expenses by category” totals.</b> That one glance shows where the money actually went — usually one category is quietly bigger than you thought.</li>
     </ol>
+    </div>
     <p class="note">Same-day logging with fixed categories is the entire system. The summary tab does the rest.</p>
   </section>
 
-  <section>
+  <section class="block wide">
     <h2>What’s inside the free template</h2>
     <ul class="inside">
-      <li><b>Expenses tab</b> — date, description, category (dropdown of 13 standard small-business categories), payment method and amount, with room for 200 rows.</li>
-      <li><b>Income tab</b> — date, client or source, description and amount for every payment you receive.</li>
-      <li><b>Monthly Summary tab</b> — income, expenses and net for each month of the year, plus a year total. Change the year in one cell and it recalculates.</li>
-      <li><b>Expenses by category</b> — automatic totals per category, so tax time and month-end reviews start from real numbers.</li>
-      <li><b>Read me tab</b> — plain-English instructions inside the file.</li>
-      <li>Example rows are included so you can watch the summary move — replace them with your own.</li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Expenses tab</b> — date, description, category (dropdown of 13 standard small-business categories), payment method and amount, with room for 200 rows.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Income tab</b> — date, client or source, description and amount for every payment you receive.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Monthly Summary tab</b> — income, expenses and net for each month of the year, plus a year total. Change the year in one cell and it recalculates.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Expenses by category</b> — automatic totals per category, so tax time and month-end reviews start from real numbers.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Read me tab</b> — plain-English instructions inside the file.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span>Example rows are included so you can watch the summary move — replace them with your own.</span></li>
     </ul>
+    <div class="cta-band">
+      <p>Google Sheets + Excel · Free · Yours to keep</p>
+      <a class="btn" href="#get-template">Get the free bookkeeping sheet</a>
+    </div>
   </section>
 
   <section class="getbox" id="get-template">
     <h2>Get the free bookkeeping sheet</h2>
     <p>The button below will open the template as a Google Sheets file you can copy to your own Drive (an Excel .xlsx version is included). It is the free CentSheets version: expenses + income + monthly summary.</p>
-    <a class="btn" href="https://docs.google.com/spreadsheets/d/1WkSFb7Df7fpPLCOkOcH1khj9a4J2H4JvG2vp0r6YHBA/copy" target="_blank" rel="noopener">Get my free copy (Google Sheets)</a>
+    <a class="btn white" href="https://docs.google.com/spreadsheets/d/1WkSFb7Df7fpPLCOkOcH1khj9a4J2H4JvG2vp0r6YHBA/copy" target="_blank" rel="noopener">Get my free copy (Google Sheets)</a>
     <p class="note">Opens Google Sheets — Google will ask you to sign in so the copy saves to your own Drive. This page itself does not collect any information.</p>
   </section>
 
   <section class="faq">
     <h2>Quick questions</h2>
-    <p><b>Is this tax advice?</b><br>No. The categories follow common small-business bookkeeping groupings, but what you can deduct depends on your situation — check with a qualified professional before filing.</p>
-    <p><b>Can I change the categories?</b><br>You can edit the list, but pick your categories once and keep them consistent — steady categories are what make month-to-month comparisons honest.</p>
-    <p><b>Does it replace accounting software?</b><br>For a freelancer or very small business keeping simple books, it covers the day-to-day record. If you have payroll, inventory or multiple entities, you will outgrow it — the summary will make that obvious too.</p>
+    <details>
+      <summary>Is this tax advice?</summary>
+      <p>No. The categories follow common small-business bookkeeping groupings, but what you can deduct depends on your situation — check with a qualified professional before filing.</p>
+    </details>
+    <details>
+      <summary>Can I change the categories?</summary>
+      <p>You can edit the list, but pick your categories once and keep them consistent — steady categories are what make month-to-month comparisons honest.</p>
+    </details>
+    <details>
+      <summary>Does it replace accounting software?</summary>
+      <p>For a freelancer or very small business keeping simple books, it covers the day-to-day record. If you have payroll, inventory or multiple entities, you will outgrow it — the summary will make that obvious too.</p>
+    </details>
   </section>
 </main>
 
