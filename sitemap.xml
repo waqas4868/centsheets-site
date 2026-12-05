@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Placeholder base URL: update https://centsheets.vercel.app to the real
+     deployed subdomain (or the custom domain, if the test passes) at launch. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://centsheets.vercel.app/</loc>
+  </url>
+  <url>
+    <loc>https://centsheets.vercel.app/invoice-tracker.html</loc>
+  </url>
+  <url>
+    <loc>https://centsheets.vercel.app/expense-bookkeeping-sheet.html</loc>
+  </url>
+  <url>
+    <loc>https://centsheets.vercel.app/paycheck-budget-template.html</loc>
+  </url>
+  <url>
+    <loc>https://centsheets.vercel.app/privacy.html</loc>
+  </url>
+</urlset>

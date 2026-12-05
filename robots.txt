@@ -1,0 +1,11 @@
+# CentSheets robots.txt
+# Everyone is welcome, including Pinterest's crawler (explicitly allowed below,
+# per Pinterest's link-quality guidance: do not block Pinterestbot).
+
+User-agent: *
+Allow: /
+
+User-agent: Pinterestbot
+Allow: /
+
+Sitemap: https://centsheets.vercel.app/sitemap.xml

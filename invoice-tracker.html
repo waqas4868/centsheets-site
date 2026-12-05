@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Business Invoice Tracker Template for Google Sheets (Free) — CentSheets</title>
+<meta name="description" content="Free small business invoice tracker template for Google Sheets and Excel. Log invoices, track partial payments, and see paid, open and overdue totals automatically.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1c2b21;background:#f7f5ef;line-height:1.55}
+a{color:#1F6F43}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px}
+header.site{background:#fff;border-bottom:1px solid #ddd6c4}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:22px;color:#17301F;text-decoration:none}
+.logo span{color:#1F6F43}
+nav a{margin-left:16px;text-decoration:none;font-size:15px}
+nav a:hover{text-decoration:underline}
+.hero{padding:28px 0 4px}
+.cluster{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1F6F43;margin:0 0 6px}
+h1{font-size:32px;line-height:1.15;margin:0 0 8px;color:#17301F}
+h2{font-size:23px;color:#17301F;margin:30px 0 8px}
+.lede{font-size:17px;max-width:660px;margin:0 0 16px}
+.btn{display:inline-block;background:#1F6F43;color:#fff;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px}
+.btn:hover{background:#185a36}
+.cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:16px 0 4px}
+.sheet{background:#fff;border:1px solid #c9d4c6;border-radius:10px;overflow:hidden;box-shadow:0 8px 28px rgba(23,48,31,.12);margin:14px 0 6px}
+.sheet .bar{background:#EDF5EA;padding:8px 12px;font-size:13px;font-weight:700;color:#1F6F43;border-bottom:1px solid #dbe5d8}
+.sheet table{border-collapse:collapse;width:100%;font-size:14px}
+.sheet th{background:#1F6F43;color:#fff;text-align:left;padding:8px 10px;font-weight:600;white-space:nowrap}
+.sheet td{border-top:1px solid #e3e8e0;padding:7px 10px;white-space:nowrap}
+.sheet tr.total td{font-weight:700;background:#EDF5EA}
+.pill{display:inline-block;padding:1px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.pill.paid{background:#dcefe0;color:#1F6F43}
+.pill.open{background:#fdf0d3;color:#8a6d1a}
+.pill.over{background:#fbe0e0;color:#a02c2c}
+.caption{font-size:13px;color:#5a6b5e;margin:4px 0 0}
+ol.howto{padding-left:20px;max-width:720px}
+ol.howto li{margin-bottom:10px}
+.quote{background:#fff;border-left:4px solid #1F6F43;padding:10px 14px;font-size:15px;max-width:720px}
+ul.inside{max-width:720px;padding-left:20px}
+ul.inside li{margin-bottom:6px}
+.getbox{background:#fff;border:2px solid #1F6F43;border-radius:12px;padding:22px;margin:26px 0;max-width:720px}
+.getbox h2{margin-top:0}
+.optin{background:#fff;border:1px dashed #1F6F43;border-radius:12px;padding:16px 18px;margin:22px 0;max-width:560px}
+.optin label{font-weight:700;display:block;margin-bottom:8px}
+.optin .row{display:flex;gap:8px;flex-wrap:wrap}
+.optin input{flex:1;min-width:200px;padding:10px;border:1px solid #b7c9b1;border-radius:8px;font-size:15px}
+.optin button{background:#1F6F43;color:#fff;border:0;padding:10px 18px;border-radius:8px;font-weight:700}
+.optin small{display:block;margin-top:8px;color:#5a6b5e}
+.faq{max-width:720px}
+.faq p{margin:0 0 12px}
+footer.site{border-top:1px solid #ddd6c4;margin-top:36px;padding:18px 0 28px;font-size:14px;color:#5a6b5e;background:#fff}
+.note{font-size:14px;color:#5a6b5e}
+.tablewrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html">Cent<span>Sheets</span></a>
+    <nav>
+      <a href="invoice-tracker.html">Invoice Tracker</a>
+      <a href="expense-bookkeeping-sheet.html">Bookkeeping Sheet</a>
+      <a href="paycheck-budget-template.html">Paycheck Budget</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="cluster">Small business · Bookkeeping</p>
+    <h1>Small Business Invoice Tracker Template for Google Sheets</h1>
+    <p class="lede">One simple log for every invoice you send — what you billed, what has been paid, what is still owed, and what is overdue. The balance and status columns calculate themselves, including partial payments.</p>
+
+    <div class="sheet" role="img" aria-label="Preview of the free invoice tracker template showing example invoices with paid, open and overdue statuses">
+      <div class="bar">Invoices — preview of the free template</div>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Invoice #</th><th>Client</th><th>Amount Due</th><th>Amount Paid</th><th>Balance</th><th>Status</th></tr>
+        <tr><td>INV-1001</td><td>Riverbend Café (example)</td><td>$450.00</td><td>$450.00</td><td>$0.00</td><td><span class="pill paid">Paid</span></td></tr>
+        <tr><td>INV-1002</td><td>Harbor Fitness (example)</td><td>$780.00</td><td>$0.00</td><td>$780.00</td><td><span class="pill over">Overdue</span></td></tr>
+        <tr><td>INV-1003</td><td>Lakeside Realty (example)</td><td>$320.00</td><td>$160.00</td><td>$160.00</td><td><span class="pill open">Open</span></td></tr>
+        <tr class="total"><td colspan="2">Summary tab totals</td><td>$3,105.00 invoiced</td><td>$1,860.00 collected</td><td>$1,245.00 outstanding</td><td>$875.00 overdue</td></tr>
+      </table>
+      </div>
+    </div>
+    <p class="caption">Preview of the actual free template, with its example rows. Statuses update automatically from the dates and amounts.</p>
+
+    <div class="cta-row">
+      <a class="btn" href="#get-template">Get the free invoice tracker</a>
+      <span class="note">Google Sheets + Excel · Free · Yours to keep</span>
+    </div>
+
+    <!-- PLACEHOLDER: email opt-in is not wired to any provider in this test build. -->
+    <form class="optin" action="#" method="get">
+      <label for="inv-email">Email me new free small-business templates</label>
+      <div class="row">
+        <input type="email" id="inv-email" placeholder="you@example.com" disabled>
+        <button type="submit" disabled>Join free</button>
+      </div>
+      <small>Placeholder — email signup is not live yet in this test build. This form does not collect or send anything.</small>
+    </form>
+  </section>
+
+  <section>
+    <h2>One small action: the 2-minute weekly invoice check</h2>
+    <p>A tracker only helps if you look at it. Once a week, do this:</p>
+    <ol class="howto">
+      <li><b>Open the tracker and read the Status column.</b> Anything marked <b>Overdue</b> is money a client owes you past its due date.</li>
+      <li><b>Send one polite reminder for the oldest overdue invoice today.</b> Short and factual works best:</li>
+    </ol>
+    <p class="quote">“Hi [name] — a friendly reminder that invoice INV-1002 for $780.00 was due on [date]. Could you let me know when payment is on its way? Thank you!”</p>
+    <ol class="howto" start="3">
+      <li><b>Log part-payments the moment they arrive.</b> Type what actually arrived into <i>Amount Paid</i> — the Balance column subtracts it for you, so a half-paid invoice never looks fully paid.</li>
+    </ol>
+    <p class="note">That is the whole habit: check, remind, log. Two minutes, once a week, and “who owes me what?” is never a guessing game again.</p>
+  </section>
+
+  <section>
+    <h2>What’s inside the free template</h2>
+    <ul class="inside">
+      <li><b>Invoices tab</b> — invoice number, issue date, due date, client, description, amount due and amount paid, with room for 100 invoices.</li>
+      <li><b>Automatic Balance column</b> — amount due minus amount paid, correct for partial payments.</li>
+      <li><b>Automatic Status column</b> — Paid, Open or Overdue, worked out from the balance and the due date.</li>
+      <li><b>Summary tab</b> — total invoiced, total collected, outstanding balance, overdue amount, and counts of paid / open / overdue invoices.</li>
+      <li><b>Read me tab</b> — plain-English instructions inside the file.</li>
+      <li>Example rows are marked “(example)” so you can see it working — delete them and start with your own.</li>
+    </ul>
+  </section>
+
+  <section class="getbox" id="get-template">
+    <h2>Get the free invoice tracker</h2>
+    <p>The button below will open the template as a Google Sheets file you can copy to your own Drive (an Excel .xlsx version is included). It is the free CentSheets version: the invoice log plus the summary tab.</p>
+    <!-- PLACEHOLDER LINK: replace href with the live Google Sheets "make a copy" URL at launch. -->
+    <a class="btn" href="#get-template">Download the free template</a>
+    <p class="note">Placeholder button — the live template link is added at launch. This test page does not collect any information.</p>
+  </section>
+
+  <section class="faq">
+    <h2>Quick questions</h2>
+    <p><b>Does it work in Excel as well as Google Sheets?</b><br>Yes. The same file opens in both, and the formulas are standard ones (SUM, SUMIF, COUNTIF, IF) that work in either.</p>
+    <p><b>Does it send invoices or payment reminders for me?</b><br>No — it is a tracker, not invoicing software. You send the invoice your usual way; this sheet keeps the record of who has paid and who has not.</p>
+    <p><b>What if a client pays in two parts?</b><br>Add the second payment to the same row’s Amount Paid. The balance drops to zero and the status flips to Paid on its own.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    CentSheets (test build) · Free spreadsheet templates for money &amp; small business ·
+    <a href="privacy.html">Privacy</a><br>
+    Templates are bookkeeping and budgeting aids, not financial or tax advice.
+  </div>
+</footer>
+</body>
+</html>

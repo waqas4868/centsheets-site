@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense &amp; Bookkeeping Spreadsheet for Freelancers and Small Business (Free) — CentSheets</title>
+<meta name="description" content="Free expense tracker and bookkeeping spreadsheet for freelancers and small business: log expenses by category, log income, and get an automatic monthly summary in Google Sheets or Excel.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1c2b21;background:#f7f5ef;line-height:1.55}
+a{color:#1F6F43}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px}
+header.site{background:#fff;border-bottom:1px solid #ddd6c4}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:22px;color:#17301F;text-decoration:none}
+.logo span{color:#1F6F43}
+nav a{margin-left:16px;text-decoration:none;font-size:15px}
+nav a:hover{text-decoration:underline}
+.hero{padding:28px 0 4px}
+.cluster{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1F6F43;margin:0 0 6px}
+h1{font-size:32px;line-height:1.15;margin:0 0 8px;color:#17301F}
+h2{font-size:23px;color:#17301F;margin:30px 0 8px}
+.lede{font-size:17px;max-width:660px;margin:0 0 16px}
+.btn{display:inline-block;background:#1F6F43;color:#fff;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px}
+.btn:hover{background:#185a36}
+.cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:16px 0 4px}
+.sheet{background:#fff;border:1px solid #c9d4c6;border-radius:10px;overflow:hidden;box-shadow:0 8px 28px rgba(23,48,31,.12);margin:14px 0 6px}
+.sheet .bar{background:#EDF5EA;padding:8px 12px;font-size:13px;font-weight:700;color:#1F6F43;border-bottom:1px solid #dbe5d8}
+.sheet table{border-collapse:collapse;width:100%;font-size:14px}
+.sheet th{background:#1F6F43;color:#fff;text-align:left;padding:8px 10px;font-weight:600;white-space:nowrap}
+.sheet td{border-top:1px solid #e3e8e0;padding:7px 10px;white-space:nowrap}
+.sheet tr.total td{font-weight:700;background:#EDF5EA}
+.caption{font-size:13px;color:#5a6b5e;margin:4px 0 0}
+ol.howto{padding-left:20px;max-width:720px}
+ol.howto li{margin-bottom:10px}
+ul.inside{max-width:720px;padding-left:20px}
+ul.inside li{margin-bottom:6px}
+.getbox{background:#fff;border:2px solid #1F6F43;border-radius:12px;padding:22px;margin:26px 0;max-width:720px}
+.getbox h2{margin-top:0}
+.optin{background:#fff;border:1px dashed #1F6F43;border-radius:12px;padding:16px 18px;margin:22px 0;max-width:560px}
+.optin label{font-weight:700;display:block;margin-bottom:8px}
+.optin .row{display:flex;gap:8px;flex-wrap:wrap}
+.optin input{flex:1;min-width:200px;padding:10px;border:1px solid #b7c9b1;border-radius:8px;font-size:15px}
+.optin button{background:#1F6F43;color:#fff;border:0;padding:10px 18px;border-radius:8px;font-weight:700}
+.optin small{display:block;margin-top:8px;color:#5a6b5e}
+.faq{max-width:720px}
+.faq p{margin:0 0 12px}
+footer.site{border-top:1px solid #ddd6c4;margin-top:36px;padding:18px 0 28px;font-size:14px;color:#5a6b5e;background:#fff}
+.note{font-size:14px;color:#5a6b5e}
+.tablewrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html">Cent<span>Sheets</span></a>
+    <nav>
+      <a href="invoice-tracker.html">Invoice Tracker</a>
+      <a href="expense-bookkeeping-sheet.html">Bookkeeping Sheet</a>
+      <a href="paycheck-budget-template.html">Paycheck Budget</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="cluster">Freelancers · Bookkeeping</p>
+    <h1>Expense &amp; Bookkeeping Spreadsheet for Freelancers and Small Business</h1>
+    <p class="lede">A simple bookkeeping sheet that keeps up with you: log each expense with a category, log each payment you receive, and the monthly summary — income, expenses and net, by month and by category — builds itself.</p>
+
+    <div class="sheet" role="img" aria-label="Preview of the free bookkeeping sheet monthly summary showing example income, expenses and net by month">
+      <div class="bar">Monthly Summary — preview of the free template</div>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Month</th><th>Income</th><th>Expenses</th><th>Net</th></tr>
+        <tr><td>January</td><td>$1,230.00</td><td>$137.25</td><td>$1,092.75</td></tr>
+        <tr><td>February</td><td>$530.00</td><td>$226.20</td><td>$303.80</td></tr>
+        <tr class="total"><td>Year total</td><td>$1,760.00</td><td>$363.45</td><td>$1,396.55</td></tr>
+      </table>
+      </div>
+    </div>
+    <p class="caption">Preview of the actual free template, with its example rows. The summary recalculates from your Expenses and Income tabs — change the year in one cell and the whole table follows.</p>
+
+    <div class="cta-row">
+      <a class="btn" href="#get-template">Get the free bookkeeping sheet</a>
+      <span class="note">Google Sheets + Excel · Free · Yours to keep</span>
+    </div>
+
+    <!-- PLACEHOLDER: email opt-in is not wired to any provider in this test build. -->
+    <form class="optin" action="#" method="get">
+      <label for="bk-email">Email me new free bookkeeping templates</label>
+      <div class="row">
+        <input type="email" id="bk-email" placeholder="you@example.com" disabled>
+        <button type="submit" disabled>Join free</button>
+      </div>
+      <small>Placeholder — email signup is not live yet in this test build. This form does not collect or send anything.</small>
+    </form>
+  </section>
+
+  <section>
+    <h2>One small action: categorize every expense the day it happens</h2>
+    <p>Bookkeeping gets hard when a month of receipts lands at once. This 60-second habit keeps it easy:</p>
+    <ol class="howto">
+      <li><b>When you spend, add one row the same day.</b> Date, what it was, the amount — and pick a category from the sheet’s fixed list (Advertising, Software &amp; Subscriptions, Office Supplies, Travel, Professional Services, and eight more common small-business groupings).</li>
+      <li><b>Always pick from the list — never invent a new category mid-month.</b> The category cell has a dropdown for exactly this reason. “Software” one month and “Apps” the next splits one cost into two and your summary stops telling the truth.</li>
+      <li><b>At month end, read the “Expenses by category” totals.</b> That one glance shows where the money actually went — usually one category is quietly bigger than you thought.</li>
+    </ol>
+    <p class="note">Same-day logging with fixed categories is the entire system. The summary tab does the rest.</p>
+  </section>
+
+  <section>
+    <h2>What’s inside the free template</h2>
+    <ul class="inside">
+      <li><b>Expenses tab</b> — date, description, category (dropdown of 13 standard small-business categories), payment method and amount, with room for 200 rows.</li>
+      <li><b>Income tab</b> — date, client or source, description and amount for every payment you receive.</li>
+      <li><b>Monthly Summary tab</b> — income, expenses and net for each month of the year, plus a year total. Change the year in one cell and it recalculates.</li>
+      <li><b>Expenses by category</b> — automatic totals per category, so tax time and month-end reviews start from real numbers.</li>
+      <li><b>Read me tab</b> — plain-English instructions inside the file.</li>
+      <li>Example rows are included so you can watch the summary move — replace them with your own.</li>
+    </ul>
+  </section>
+
+  <section class="getbox" id="get-template">
+    <h2>Get the free bookkeeping sheet</h2>
+    <p>The button below will open the template as a Google Sheets file you can copy to your own Drive (an Excel .xlsx version is included). It is the free CentSheets version: expenses + income + monthly summary.</p>
+    <!-- PLACEHOLDER LINK: replace href with the live Google Sheets "make a copy" URL at launch. -->
+    <a class="btn" href="#get-template">Download the free template</a>
+    <p class="note">Placeholder button — the live template link is added at launch. This test page does not collect any information.</p>
+  </section>
+
+  <section class="faq">
+    <h2>Quick questions</h2>
+    <p><b>Is this tax advice?</b><br>No. The categories follow common small-business bookkeeping groupings, but what you can deduct depends on your situation — check with a qualified professional before filing.</p>
+    <p><b>Can I change the categories?</b><br>You can edit the list, but pick your categories once and keep them consistent — steady categories are what make month-to-month comparisons honest.</p>
+    <p><b>Does it replace accounting software?</b><br>For a freelancer or very small business keeping simple books, it covers the day-to-day record. If you have payroll, inventory or multiple entities, you will outgrow it — the summary will make that obvious too.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    CentSheets (test build) · Free spreadsheet templates for money &amp; small business ·
+    <a href="privacy.html">Privacy</a><br>
+    Templates are bookkeeping and budgeting aids, not financial or tax advice.
+  </div>
+</footer>
+</body>
+</html>
