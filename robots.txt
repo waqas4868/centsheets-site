@@ -8,4 +8,4 @@ Allow: /
 User-agent: Pinterestbot
 Allow: /
 
-Sitemap: https://centsheets.vercel.app/sitemap.xml
+Sitemap: https://centsheets-chi.vercel.app/sitemap.xml
