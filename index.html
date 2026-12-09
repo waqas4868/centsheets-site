@@ -14,7 +14,7 @@
 --r-lg:20px;--r-md:16px;--r-sm:12px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
 a{color:var(--green-link)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -85,16 +85,77 @@ nav a{margin-left:12px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{transition:none!important}}
+
+/* ---- v2 upgrade: vendored fonts, logo lockup, motion, photo bands ---- */
+@font-face{font-family:'Inter';src:url('assets/fonts/inter-var-latin-ext.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';src:url('assets/fonts/inter-var-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-var-latin-ext.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-var-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+h1,h2{font-family:'Fraunces',Georgia,'Times New Roman',serif;font-weight:600}
+.logo{font-family:'Fraunces',Georgia,serif;display:inline-flex;align-items:center;gap:10px}
+.logo img{width:34px;height:34px;flex:none}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.btn:hover::after{left:140%}
+html.reveal-on .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease var(--d,0ms),transform .7s ease var(--d,0ms)}
+html.reveal-on .reveal.in{opacity:1;transform:none}
+.band{position:relative;border-radius:var(--r-lg);overflow:hidden;margin:30px 0 6px;box-shadow:var(--shadow-lg)}
+.band img{display:block;width:100%;height:300px;object-fit:cover}
+.band .band-cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(20,53,31,.85));color:#fff;padding:52px 26px 18px;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600}
+.band .band-cta{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(transparent,rgba(20,53,31,.88));padding:52px 26px 20px}
+.band .band-cta p{margin:0;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600;color:#fff}
+.faq-body{overflow:hidden;transition:height .35s ease}
+@media (prefers-reduced-motion:reduce){html.reveal-on .reveal{opacity:1;transform:none;transition:none}}
+
+/* ---- v2 upgrade: index components ---- */
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:10px 0 2px}
+.proof .stat{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;box-shadow:var(--shadow-sm)}
+.proof .n{display:block;font-family:'Fraunces',Georgia,serif;font-size:31px;font-weight:700;color:var(--green);line-height:1.1}
+.proof .t{font-size:13.5px;color:var(--muted)}
+.widget{background:#fff;border:1px solid #c9d4c6;border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:22px 24px;margin:18px 0 12px;max-width:880px}
+.wrow{display:grid;grid-template-columns:1.25fr .75fr .75fr auto;gap:12px;align-items:end;padding:12px 0;border-bottom:1px dashed var(--line)}
+.wlabel{font-weight:700;color:var(--green-deep);font-size:15px;padding-bottom:10px}
+.wlabel small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.wfield{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.wfield .win{display:flex;align-items:center;margin-top:4px;background:var(--cream);border:1px solid #b7c9b1;border-radius:var(--r-sm);padding:8px 10px;font-size:15px;color:var(--ink)}
+.wfield input{border:0;background:transparent;font:inherit;font-size:16px;font-weight:700;color:var(--ink);width:100%;min-width:0;padding:0}
+.wfield input:focus{outline:none}
+.wfield:focus-within{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+.wtoggle{border:2px solid var(--green);background:#fff;color:var(--green);font-weight:700;font-size:14px;border-radius:999px;padding:9px 16px;cursor:pointer;min-width:104px;margin-bottom:2px}
+.wtoggle[data-state="paid"]{background:var(--green);color:#fff}
+.wtoggle[data-state="part"]{background:#fdf0d3;border-color:#8a6d1a;color:#8a6d1a}
+.wtotals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.wtot{background:var(--tint);border-radius:var(--r-md);padding:14px 16px}
+.wtot .n{display:block;font-size:clamp(19px,2.6vw,25px);font-weight:800;color:var(--green-deep);font-variant-numeric:tabular-nums;line-height:1.15}
+.wtot .t{font-size:13px;color:var(--muted)}
+.wtot.owed{background:#fbeeee}
+.wtot.owed .n{color:#a02c2c}
+.faq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:stretch;margin-top:18px}
+.faq-grid .side{margin:0}
+.faq-grid .side img{display:block;width:100%;height:100%;min-height:340px;object-fit:cover;border-radius:var(--r-lg);box-shadow:var(--shadow-lg)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.faq summary{font-weight:700;cursor:pointer;color:var(--green-deep);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;font-weight:800;color:var(--green);line-height:1}
+.faq details[open ] summary::after{content:"\2013"}
+.faq details p{margin:10px 0 2px;color:#37463C}
+@media (max-width:860px){.faq-grid{grid-template-columns:1fr}.faq-grid .side img{min-height:0;height:260px}}
+@media (max-width:700px){.wrow{grid-template-columns:1fr 1fr}.wlabel{grid-column:1/-1;padding-bottom:0}.wtoggle{justify-self:start}.wtotals{grid-template-columns:1fr}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W3KSG76LVM"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-W3KSG76LVM');</script>
 <meta name="p:domain_verify" content="c605acc22e5e382e791a91b9f0b5f691"/>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="index.html">Cent<span>Sheets</span></a>
+    <a class="logo" href="index.html"><img src="assets/logo/logo-mark.svg" alt="" width="34" height="34">Cent<span>Sheets</span></a>
     <nav>
       <a href="invoice-tracker.html">Invoice Tracker</a>
       <a href="expense-bookkeeping-sheet.html">Bookkeeping Sheet</a>
@@ -115,24 +176,24 @@ html{scroll-behavior:auto}
       </div>
     </div>
     <figure class="hero-media">
-      <img src="images/hero-home.jpg" width="1200" height="1500" fetchpriority="high" alt="Home office desk with a laptop showing a green spreadsheet, an open notebook, a cup of coffee and a small plant">
+      <img src="assets/img/hero-desk.jpg" width="1600" height="1066" fetchpriority="high" alt="Desk by a window with a laptop showing a green spreadsheet, an open notebook of handwritten figures, a cup of coffee and a small plant">
       <figcaption class="stat-card"><span class="big">44/44</span><span class="small">formula checks passed across all three templates</span></figcaption>
     </figure>
   </section>
 
-  <section class="block" id="templates">
+
+  <section class="proof reveal" aria-label="CentSheets in numbers">
+    <div class="stat"><span class="n"><span class="count-up" data-count="3">3</span></span><span class="t">free templates, ready to copy</span></div>
+    <div class="stat"><span class="n"><span class="count-up" data-count="44" data-suffix="/44">44/44</span></span><span class="t">formula checks passed before launch</span></div>
+    <div class="stat"><span class="n"><span class="count-up" data-count="0">0</span></span><span class="t">sign-up walls — the file is the product</span></div>
+    <div class="stat"><span class="n"><span class="count-up" data-count="2">2</span></span><span class="t">ways to open every file: Google Sheets &amp; Excel</span></div>
+  </section>
+
+  <section class="block reveal" id="templates">
     <h2>Start with the three free templates</h2>
     <div class="cards">
       <article class="card">
-        <div class="thumb-sheet" role="img" aria-label="Preview of the free invoice tracker template showing example invoices with paid, open and overdue statuses">
-          <table class="mini">
-            <tr><th>Invoice #</th><th>Amount Due</th><th>Balance</th><th>Status</th></tr>
-            <tr><td>INV-1001</td><td>$450.00</td><td>$0.00</td><td><span class="pill paid">Paid</span></td></tr>
-            <tr><td>INV-1002</td><td>$780.00</td><td>$780.00</td><td><span class="pill over">Overdue</span></td></tr>
-            <tr><td>INV-1003</td><td>$320.00</td><td>$160.00</td><td><span class="pill open">Open</span></td></tr>
-            <tr class="total"><td colspan="2">Outstanding</td><td>$1,245.00</td><td></td></tr>
-          </table>
-        </div>
+        <img class="thumb" src="assets/img/card-invoice.jpg" width="1200" height="800" loading="lazy" alt="Close-up of a neat stack of paper invoices with a brass pen, beside a laptop showing a green spreadsheet">
         <div class="body">
           <span class="tag">Small business · Bookkeeping</span>
           <h3><a href="invoice-tracker.html">Small Business Invoice Tracker</a></h3>
@@ -141,7 +202,7 @@ html{scroll-behavior:auto}
         </div>
       </article>
       <article class="card">
-        <img class="thumb" src="images/bookkeeping-desk.jpg" width="1200" height="1500" loading="lazy" alt="Flat-lay bookkeeping desk with an open ledger notebook, a calculator and a stack of receipts">
+        <img class="thumb" src="assets/img/card-bookkeeping.jpg" width="1200" height="800" loading="lazy" alt="Open ledger notebook with handwritten number columns, a calculator and a stack of receipts on deep green linen">
         <div class="body">
           <span class="tag">Freelancers · Bookkeeping</span>
           <h3><a href="expense-bookkeeping-sheet.html">Expense &amp; Bookkeeping Sheet</a></h3>
@@ -150,7 +211,7 @@ html{scroll-behavior:auto}
         </div>
       </article>
       <article class="card">
-        <img class="thumb" src="images/paycheck-planning.jpg" width="1200" height="1500" loading="lazy" alt="Planning a paycheck budget in a notebook at a kitchen table, with bills and a cup of coffee">
+        <img class="thumb" src="assets/img/card-paycheck.jpg" width="1200" height="800" loading="lazy" alt="Kitchen table flat-lay with a budget notebook, bill envelopes, a bank card and a cup of coffee">
         <div class="body">
           <span class="tag">Personal money · Budget</span>
           <h3><a href="paycheck-budget-template.html">Paycheck Budget Template</a></h3>
@@ -161,7 +222,40 @@ html{scroll-behavior:auto}
     </div>
   </section>
 
-  <section class="block" id="how">
+
+  <section class="block reveal" id="invoice-check">
+    <h2>Try it in 30 seconds: the unpaid-invoice check</h2>
+    <p style="max-width:820px">This is the free Invoice Tracker’s own example file, grouped the way its Summary tab groups it — paid, open and overdue. Change the amounts, flip a row to Paid, and watch the totals move. Part-paid? Type what actually arrived in the Paid column, exactly like the real sheet.</p>
+    <div class="widget">
+      <div class="wrow">
+        <span class="wlabel">Paid invoices<small>2 in the example file</small></span>
+        <label class="wfield">Due $<span class="win"><input class="wdue" type="number" min="0" step="0.01" value="1700" inputmode="decimal" aria-label="Amount due, paid invoices"></span></label>
+        <label class="wfield">Paid $<span class="win"><input class="wpaid" type="number" min="0" step="0.01" value="1700" inputmode="decimal" aria-label="Amount paid, paid invoices"></span></label>
+        <button type="button" class="wtoggle" data-state="paid" aria-pressed="true">Paid</button>
+      </div>
+      <div class="wrow">
+        <span class="wlabel">Open invoices<small>2 in the example file — one is part-paid</small></span>
+        <label class="wfield">Due $<span class="win"><input class="wdue" type="number" min="0" step="0.01" value="530" inputmode="decimal" aria-label="Amount due, open invoices"></span></label>
+        <label class="wfield">Paid $<span class="win"><input class="wpaid" type="number" min="0" step="0.01" value="160" inputmode="decimal" aria-label="Amount paid, open invoices"></span></label>
+        <button type="button" class="wtoggle" data-state="part" aria-pressed="false">Part-paid</button>
+      </div>
+      <div class="wrow">
+        <span class="wlabel">Overdue invoices<small>2 in the example file</small></span>
+        <label class="wfield">Due $<span class="win"><input class="wdue" type="number" min="0" step="0.01" value="875" inputmode="decimal" aria-label="Amount due, overdue invoices"></span></label>
+        <label class="wfield">Paid $<span class="win"><input class="wpaid" type="number" min="0" step="0.01" value="0" inputmode="decimal" aria-label="Amount paid, overdue invoices"></span></label>
+        <button type="button" class="wtoggle" data-state="unpaid" aria-pressed="false">Unpaid</button>
+      </div>
+      <div class="wtotals">
+        <div class="wtot"><span class="n" id="w-invoiced">$3,105.00</span><span class="t">Total invoiced</span></div>
+        <div class="wtot"><span class="n" id="w-collected">$1,860.00</span><span class="t">Collected</span></div>
+        <div class="wtot owed"><span class="n" id="w-owed">$1,245.00</span><span class="t">Still owed to you</span></div>
+      </div>
+    </div>
+    <p class="note widget-note">The free Invoice Tracker template does this for every invoice automatically — balance and status (Paid, Open, Overdue) included, for up to 100 invoices.</p>
+    <div class="cta-row"><a class="btn" href="invoice-tracker.html">Get the free invoice tracker</a></div>
+  </section>
+
+  <section class="block reveal" id="how">
     <h2>How CentSheets works</h2>
     <div class="steps">
       <div class="step"><span class="num">1</span><h3>Pick a template</h3><p>Each template page shows you exactly what the sheet looks like and teaches one small action you can use it for.</p></div>
@@ -169,10 +263,73 @@ html{scroll-behavior:auto}
       <div class="step"><span class="num">3</span><h3>Replace the examples</h3><p>Every template ships with clearly marked example rows so you can see how it works. Delete them and type your own.</p></div>
     </div>
     <p class="trust"><b>Why a spreadsheet instead of an app?</b> No monthly fee, no new login, and the file still opens in ten years. The formulas either compute or they don’t — you can check every number yourself.</p>
+    <figure class="band reveal">
+      <img src="assets/img/band-workspace.jpg" width="1600" height="685" loading="lazy" alt="Home workspace with a wooden desk, a laptop showing a spreadsheet, an open notebook and shelves of folders against a deep green wall">
+      <figcaption class="band-cap">One desk, one file per job — that is the whole system.</figcaption>
+    </figure>
+  </section>
+
+
+  <section class="block reveal" id="who">
+    <h2>Who CentSheets is for</h2>
+    <div class="cards">
+      <article class="card">
+        <img class="thumb" src="assets/img/who-freelancer.jpg" width="1200" height="800" loading="lazy" alt="Freelancer typing on a laptop at a home desk, with a notebook and coffee beside them">
+        <div class="body">
+          <span class="tag">Freelancers</span>
+          <h3>Bill clients, chase less</h3>
+          <p>You send the invoices; the tracker remembers who has paid, who is part-paid, and who is overdue — and the bookkeeping sheet keeps the expenses that go with the work.</p>
+          <a class="btn ghost" href="invoice-tracker.html">See the invoice tracker</a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="assets/img/who-smallbiz.jpg" width="1200" height="800" loading="lazy" alt="Cafe owner in an apron checking a tablet at the counter of a small cafe">
+        <div class="body">
+          <span class="tag">Small business owners</span>
+          <h3>Know who owes you, weekly</h3>
+          <p>A two-minute weekly check on one simple log beats a shoebox of paperwork at tax time. Income, expenses and net, grouped by month and category, with no software subscription.</p>
+          <a class="btn ghost" href="expense-bookkeeping-sheet.html">See the bookkeeping sheet</a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="thumb" src="assets/img/who-budget.jpg" width="1200" height="800" loading="lazy" alt="Person sorting household bills into a folder at a kitchen table in warm evening light">
+        <div class="body">
+          <span class="tag">Paycheck budgeters</span>
+          <h3>A plan for every payday</h3>
+          <p>If monthly budgets never survive contact with real due dates, budget one paycheck at a time instead: bills due before the next payday first, then a job for every remaining dollar.</p>
+          <a class="btn ghost" href="paycheck-budget-template.html">See the paycheck budget</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block reveal" id="faq">
+    <h2>Quick questions</h2>
+    <div class="faq-grid">
+      <figure class="side"><img src="assets/img/faq-side.jpg" width="900" height="1350" loading="lazy" alt="Cosy desk corner with an open notebook of handwritten figures, a cup of coffee, a brass pen and a small plant"></figure>
+      <div class="faq">
+        <details>
+          <summary>Are the templates really free?</summary>
+          <p>Yes. Each file here is a complete, working free version — the invoice log plus its summary, the bookkeeping tabs, the paycheck planner. There is no CentSheets account and no trial clock. Fuller versions may be offered one day; if they are, these free files stay free and stay yours.</p>
+        </details>
+        <details>
+          <summary>Do I need Google Sheets, or will Excel work?</summary>
+          <p>Either. Every template is one file that opens in both, and the formulas are standard ones (SUM, SUMIF, SUMIFS, COUNTIF, IF) that behave the same way in each.</p>
+        </details>
+        <details>
+          <summary>Where do my numbers live?</summary>
+          <p>In your own Google Drive or on your own computer. You copy the template into your account and type into your copy — CentSheets never receives your figures. This site itself only keeps anonymous visit statistics; see the <a href="privacy.html">privacy page</a>.</p>
+        </details>
+        <details>
+          <summary>Can I change the currency and delete the examples?</summary>
+          <p>Yes to both. Amounts are plain numbers, so set whatever currency format you like in Sheets or Excel, and the example rows are marked “(example)” precisely so you can delete them and start with your own.</p>
+        </details>
+      </div>
+    </div>
   </section>
 
   <!-- PLACEHOLDER: email opt-in is not wired to any provider in this test build. -->
-  <form class="optin" action="#" method="get">
+  <form class="optin reveal" action="#" method="get">
     <label for="home-email">Get new free templates by email</label>
     <div class="row">
       <input type="email" id="home-email" placeholder="you@example.com" disabled>
@@ -189,5 +346,6 @@ html{scroll-behavior:auto}
     Templates are bookkeeping and budgeting aids, not financial or tax advice.
   </div>
 </footer>
+<script src="assets/js/ui.js" defer></script>
 </body>
 </html>

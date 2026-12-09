@@ -15,7 +15,7 @@
 --r-lg:20px;--r-md:16px;--r-sm:12px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
 a{color:var(--green-link)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -81,15 +81,41 @@ nav a{margin-left:12px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{transition:none!important}}
+
+/* ---- v2 upgrade: vendored fonts, logo lockup, motion, photo bands ---- */
+@font-face{font-family:'Inter';src:url('assets/fonts/inter-var-latin-ext.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';src:url('assets/fonts/inter-var-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-var-latin-ext.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-var-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+h1,h2{font-family:'Fraunces',Georgia,'Times New Roman',serif;font-weight:600}
+.logo{font-family:'Fraunces',Georgia,serif;display:inline-flex;align-items:center;gap:10px}
+.logo img{width:34px;height:34px;flex:none}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.btn:hover::after{left:140%}
+html.reveal-on .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease var(--d,0ms),transform .7s ease var(--d,0ms)}
+html.reveal-on .reveal.in{opacity:1;transform:none}
+.band{position:relative;border-radius:var(--r-lg);overflow:hidden;margin:30px 0 6px;box-shadow:var(--shadow-lg)}
+.band img{display:block;width:100%;height:300px;object-fit:cover}
+.band .band-cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(20,53,31,.85));color:#fff;padding:52px 26px 18px;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600}
+.band .band-cta{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(transparent,rgba(20,53,31,.88));padding:52px 26px 20px}
+.band .band-cta p{margin:0;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600;color:#fff}
+.faq-body{overflow:hidden;transition:height .35s ease}
+@media (prefers-reduced-motion:reduce){html.reveal-on .reveal{opacity:1;transform:none;transition:none}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W3KSG76LVM"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-W3KSG76LVM');</script>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="index.html">Cent<span>Sheets</span></a>
+    <a class="logo" href="index.html"><img src="assets/logo/logo-mark.svg" alt="" width="34" height="34">Cent<span>Sheets</span></a>
     <nav>
       <a href="invoice-tracker.html">Invoice Tracker</a>
       <a href="expense-bookkeeping-sheet.html">Bookkeeping Sheet</a>
@@ -114,7 +140,7 @@ html{scroll-behavior:auto}
     </figure>
   </section>
 
-  <section class="block wide">
+  <section class="block wide reveal">
     <div class="sheet" role="img" aria-label="Preview of the free paycheck budget template showing an example paycheck summary with bills, planned spending and left to assign">
       <div class="bar">Paycheck Budget — preview of the free template (example paycheck)</div>
       <div class="tablewrap">
@@ -140,7 +166,7 @@ html{scroll-behavior:auto}
     </form>
   </section>
 
-  <section class="block">
+  <section class="block reveal">
     <h2>One small action: list only the bills due before your NEXT paycheck</h2>
     <p>This is the move that makes paycheck budgeting work. On payday, before anything else:</p>
     <div class="howto-wrap">
@@ -154,7 +180,12 @@ html{scroll-behavior:auto}
     <p class="note">During the pay period, type what you actually spend in the Actual column. The Difference column shows what is left in each category, so you always know where you stand.</p>
   </section>
 
-  <section class="block wide">
+  <figure class="band reveal">
+    <img src="assets/img/band-paycheck.jpg" width="1600" height="685" loading="lazy" alt="Payday planning scene with a wall calendar, an open budget notebook, a pencil and a small stack of coins on a kitchen table">
+    <figcaption class="band-cap">One paycheck at a time — bills first, then a job for every dollar.</figcaption>
+  </figure>
+
+  <section class="block wide reveal">
     <h2>What’s inside the free template</h2>
     <ul class="inside">
       <li><span class="check" aria-hidden="true">✓</span><span><b>Paycheck Budget tab</b> — your take-home pay, Section 1 (bills due this pay window, with a subtotal) and Section 2 (11 spending, debt and savings categories with Planned, Actual and Difference columns).</span></li>
@@ -169,14 +200,14 @@ html{scroll-behavior:auto}
     </div>
   </section>
 
-  <section class="getbox" id="get-template">
+  <section class="getbox reveal" id="get-template">
     <h2>Get the free paycheck budget template</h2>
     <p>The button below will open the template as a Google Sheets file you can copy to your own Drive (an Excel .xlsx version is included). It is the free CentSheets version: one paycheck planner plus the bills checklist.</p>
     <a class="btn white" href="https://docs.google.com/spreadsheets/d/1c4hRgxjI3CDDhI6vG_0CoOvFEEggcot7Loj0leSdgXE/copy" target="_blank" rel="noopener">Get my free copy (Google Sheets)</a>
     <p class="note">Opens Google Sheets — Google will ask you to sign in so the copy saves to your own Drive. This page itself does not collect any information.</p>
   </section>
 
-  <section class="faq">
+  <section class="faq reveal">
     <h2>Quick questions</h2>
     <details>
       <summary>How is this different from a monthly budget?</summary>
@@ -190,7 +221,20 @@ html{scroll-behavior:auto}
       <summary>Where does my data go?</summary>
       <p>Nowhere. The file lives in your own Google Drive or on your computer. CentSheets never sees your numbers.</p>
     </details>
+    <details>
+      <summary>How does the free file work?</summary>
+      <p>The green button opens a Google Sheets link that saves a copy of the template to your own Google Drive (an Excel .xlsx version is included). You type into your copy — this page itself does not collect any information.</p>
+    </details>
+    <details>
+      <summary>Is there a fuller paid version?</summary>
+      <p>Not yet. The free file on this page is the whole product today: one paycheck planner plus the bills checklist. A fuller version may come later; if it does, this free file stays free and stays yours.</p>
+    </details>
   </section>
+
+  <figure class="band reveal">
+    <img src="assets/img/band-closing.jpg" width="1600" height="685" loading="lazy" alt="Calm workspace at dusk with a closed laptop, an open notebook and a warm desk lamp">
+    <figcaption class="band-cta"><p>Your numbers, in one file you own.</p><a class="btn white" href="#get-template">Get the free paycheck budget</a></figcaption>
+  </figure>
 </main>
 
 <footer class="site">
@@ -200,5 +244,6 @@ html{scroll-behavior:auto}
     Templates are bookkeeping and budgeting aids, not financial or tax advice.
   </div>
 </footer>
+<script src="assets/js/ui.js" defer></script>
 </body>
 </html>
