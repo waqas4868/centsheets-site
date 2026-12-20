@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paycheck Budget Worksheet Template (Free) — CentSheets</title>
+<meta name="description" content="Free paycheck budget worksheet template for Google Sheets and Excel. Split bills and spending across two paychecks with automatic month totals and left-to-assign.">
+<style>
+:root{
+--green:#1F5436;--green-deep:#14351F;--green-link:#1F6F43;--green-hover:#185A36;
+--cream:#FAF7F0;--ink:#22302A;--muted:#5A6B5E;--line:#E4DCC9;--card:#FFFFFF;--tint:#EDF5EA;--focus:#2E7D4F;
+--accent:#1F5436;--accent-tint:#EDF5EA;--accent-line:#D8E6D2;
+--shadow-sm:0 1px 2px rgba(20,53,31,.06),0 6px 16px -8px rgba(20,53,31,.14);
+--shadow-lg:0 2px 4px rgba(20,53,31,.05),0 24px 48px -16px rgba(20,53,31,.28);
+--r-lg:20px;--r-md:16px;--r-sm:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+a{color:var(--green-link)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--green-deep);text-decoration:none}
+.logo span{color:var(--green-link)}
+nav a{margin-left:18px;text-decoration:none;font-size:15px;font-weight:600;color:var(--ink)}
+nav a:hover{color:var(--green-link);text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:44px 0 8px}
+.cluster{display:inline-block;background:var(--accent-tint);color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin:0 0 16px}
+h1{font-size:clamp(1.85rem,4.2vw,2.55rem);line-height:1.14;letter-spacing:-.015em;margin:0 0 12px;color:var(--green-deep)}
+h2{font-size:clamp(1.4rem,3vw,1.7rem);letter-spacing:-.01em;color:var(--green-deep);margin:0 0 10px}
+.lede{font-size:17.5px;color:#37463C;max-width:600px;margin:0 0 20px}
+.btn{display:inline-block;background:var(--green);color:#fff;padding:13px 26px;border-radius:var(--r-sm);text-decoration:none;font-weight:700;font-size:16px;box-shadow:var(--shadow-sm);transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+.btn:hover{background:var(--green-hover);transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+.btn.white{background:#fff;color:var(--green);box-shadow:var(--shadow-sm)}
+.btn.white:hover{background:var(--tint)}
+.cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0 4px}
+.hero-media{margin:0}
+.hero-media img{display:block;width:100%;height:100%;max-height:500px;object-fit:cover;object-position:top;border-radius:var(--r-lg);box-shadow:var(--shadow-lg)}
+section.block{padding:30px 0 4px;max-width:820px}
+section.block.wide{max-width:none}
+.sheet{background:#fff;border:1px solid #c9d4c6;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-lg);margin:18px 0 8px}
+.sheet .bar{background:#EDF5EA;padding:10px 14px;font-size:13px;font-weight:700;color:#1F6F43;border-bottom:1px solid #dbe5d8}
+.sheet table{border-collapse:collapse;width:100%;font-size:14px}
+.sheet th{background:#1F6F43;color:#fff;text-align:left;padding:9px 12px;font-weight:600;white-space:nowrap}
+.sheet td{border-top:1px solid #e3e8e0;padding:8px 12px;white-space:nowrap}
+.sheet tr.total td{font-weight:700;background:#EDF5EA}
+.pill{display:inline-block;padding:1px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.pill.paid{background:#dcefe0;color:#1F6F43}
+.pill.open{background:#fdf0d3;color:#8a6d1a}
+.pill.over{background:#fbe0e0;color:#a02c2c}
+.caption{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.howto-wrap{counter-reset:step}
+ol.howto{list-style:none;padding:0;margin:16px 0 0;max-width:820px}
+ol.howto li{counter-increment:step;position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px 18px 74px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+ol.howto li::before{content:counter(step);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.quote{background:#fff;border-left:4px solid var(--accent);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:14px 18px;font-size:15.5px;max-width:820px;margin:0 0 14px 74px;box-shadow:var(--shadow-sm)}
+ul.inside{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;max-width:1000px}
+ul.inside li{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;display:flex;gap:12px;box-shadow:var(--shadow-sm);font-size:15.5px}
+.check{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-tint);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px}
+.cta-band{background:var(--accent-tint);border:1px solid var(--accent-line);border-radius:var(--r-lg);padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0 4px;max-width:1000px}
+.cta-band p{margin:0;font-weight:600;color:var(--green-deep)}
+.getbox{background:linear-gradient(135deg,#1F5436,#14351F);border-radius:var(--r-lg);padding:30px;margin:30px 0;max-width:820px;color:#EAF3EA;box-shadow:var(--shadow-lg)}
+.getbox h2{color:#fff;margin-top:0}
+.getbox .note{color:#C4D8C6}
+.optin{background:var(--card);border:1px dashed var(--green);border-radius:var(--r-lg);padding:20px 22px;margin:24px 0;max-width:560px;box-shadow:var(--shadow-sm)}
+.optin label{font-weight:700;display:block;margin-bottom:8px}
+.optin .row{display:flex;gap:8px;flex-wrap:wrap}
+.optin input{flex:1;min-width:200px;padding:11px;border:1px solid #b7c9b1;border-radius:var(--r-sm);font-size:15px}
+.optin button{background:var(--green);color:#fff;border:0;padding:11px 18px;border-radius:var(--r-sm);font-weight:700}
+.optin small{display:block;margin-top:8px;color:var(--muted)}
+.faq{max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.faq summary{font-weight:700;cursor:pointer;color:var(--green-deep);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;font-weight:800;color:var(--accent);line-height:1}
+.faq details[open ] summary::after{content:"–"}
+.faq details p{margin:10px 0 2px;color:#37463C}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 30px;font-size:14px;color:var(--muted);background:#fff}
+.note{font-size:14px;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+@media (max-width:860px){
+.hero{grid-template-columns:1fr;gap:26px;padding:32px 0 4px}
+.hero-media img{max-height:420px}
+.quote{margin-left:0}
+nav a{margin-left:12px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{transition:none!important}}
+
+/* ---- v2 upgrade: vendored fonts, logo lockup, motion, photo bands ---- */
+@font-face{font-family:'Inter';src:url('assets/fonts/inter-var-latin-ext.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';src:url('assets/fonts/inter-var-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-var-latin-ext.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-var-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+h1,h2{font-family:'Fraunces',Georgia,'Times New Roman',serif;font-weight:600}
+.logo{font-family:'Fraunces',Georgia,serif;display:inline-flex;align-items:center;gap:10px}
+.logo img{width:34px;height:34px;flex:none}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.btn:hover::after{left:140%}
+html.reveal-on .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease var(--d,0ms),transform .7s ease var(--d,0ms)}
+html.reveal-on .reveal.in{opacity:1;transform:none}
+.band{position:relative;border-radius:var(--r-lg);overflow:hidden;margin:30px 0 6px;box-shadow:var(--shadow-lg)}
+.band img{display:block;width:100%;height:300px;object-fit:cover}
+.band .band-cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(20,53,31,.85));color:#fff;padding:52px 26px 18px;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600}
+.band .band-cta{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(transparent,rgba(20,53,31,.88));padding:52px 26px 20px}
+.band .band-cta p{margin:0;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600;color:#fff}
+.faq-body{overflow:hidden;transition:height .35s ease}
+@media (prefers-reduced-motion:reduce){html.reveal-on .reveal{opacity:1;transform:none;transition:none}}
+</style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W3KSG76LVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-W3KSG76LVM');</script>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/logo/logo-mark.svg" alt="" width="34" height="34">Cent<span>Sheets</span></a>
+    <nav>
+      <a href="invoice-tracker.html">Invoice Tracker</a>
+      <a href="expense-bookkeeping-sheet.html">Bookkeeping Sheet</a>
+      <a href="paycheck-budget-template.html">Paycheck Budget</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="cluster">Personal money · Budget worksheet</p>
+      <h1>Paycheck Budget Worksheet Template</h1>
+      <p class="lede">A fill-in worksheet for a two-paycheck month: split rent and bills across the checks that land before they are due, and see what each paycheck must cover — before the month starts.</p>
+      <div class="cta-row">
+        <a class="btn" href="templates/paycheck-budget-worksheet.xlsx" download>Get the free worksheet</a>
+        <a class="btn ghost" href="templates/paycheck-budget-template-printable.pdf" download>Free printable PDF version</a>
+        <a class="btn ghost" href="templates/biweekly-budget-planner-printable.pdf" download>Biweekly planner printable (PDF)</a>
+        <span class="note">Excel file · Opens in Google Sheets · Free · Yours to keep</span>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <img src="images/paycheck-planning.jpg" width="1200" height="1800" fetchpriority="high" alt="Person writing a paycheck budget plan in a notebook at a kitchen table">
+    </figure>
+  </section>
+
+  <section class="block wide reveal">
+    <div class="sheet" role="img" aria-label="Preview of the free template with its example rows">
+      <div class="bar">Worksheet — preview of the free template</div>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Category</th><th>Paycheck 1</th><th>Paycheck 2</th><th>Month Total</th></tr>
+        <tr><td>Rent (split)</td><td>$650.00</td><td>$650.00</td><td>$1,300.00</td></tr>
+        <tr><td>Groceries</td><td>$200.00</td><td>$200.00</td><td>$400.00</td></tr>
+        <tr><td>Savings</td><td>$100.00</td><td>$100.00</td><td>$200.00</td></tr>
+        <tr class="total"><td>Planned / Left to assign</td><td>$1,170.00 / $280.00</td><td>$1,390.14 / $59.86</td><td>$2,560.14 / $339.86</td></tr>
+      </table>
+      </div>
+    </div>
+    <p class="caption">Preview of the actual free worksheet, with its example month ($1,450 + $1,450 take-home). Totals update as you type.</p>
+  </section>
+
+  <section class="block reveal">
+    <h2>One small action: assign every bill to a paycheck</h2>
+    <p>Monthly budgets fail when rent lands on the wrong check. On the worksheet, once a month:</p>
+    <div class="howto-wrap">
+    <ol class="howto">
+      <li><b>Type both take-home amounts</b> at the top — the month total adds itself.</li>
+      <li><b>Put each bill in the paycheck column that lands before its due date.</b> Big bills like rent can split half and half.</li>
+      <li><b>Check Left to assign under each paycheck.</b> A negative number means that check is overloaded — move a category to the other check.</li>
+    </ol>
+    </div>
+    <p class="note">That is the whole worksheet: every bill owned by a paycheck, no check quietly overdrawn.</p>
+  </section>
+
+  <figure class="band reveal">
+    <img src="assets/img/band-workspace.jpg" width="1600" height="685" loading="lazy" alt="Tidy small-business workspace with shelves, boxes and a desk in warm light">
+    <figcaption class="band-cap">Two paychecks, one calm month.</figcaption>
+  </figure>
+
+  <section class="block wide reveal">
+    <h2>What’s inside the free template</h2>
+    <ul class="inside">
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Worksheet tab</b> — categories split across Paycheck 1 and Paycheck 2, with room to add your own rows.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Automatic Month Total column</b> — each category added across both checks.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Planned total + Left to assign</b> — per paycheck and for the month, updating as you type.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Read me tab</b> — the split-the-rent method explained inside the file. Example amounts included.</span></li>
+    </ul>
+    <div class="cta-band">
+      <p>Excel file · Opens in Google Sheets · Free · Yours to keep</p>
+      <a class="btn" href="#get-template">Get the free worksheet</a>
+    </div>
+  </section>
+
+  <section class="getbox reveal" id="get-template">
+    <h2>Get the free worksheet</h2>
+    <p>The button below downloads the worksheet as an Excel file you can open in Excel or upload to Google Sheets. It is the free CentSheets version: one two-paycheck worksheet. No sign-up, no email wall.</p>
+    <a class="btn white" href="templates/paycheck-budget-worksheet.xlsx" download>Download the free template (.xlsx)</a>
+    <p class="note">Downloads straight to your device — this page itself does not collect any information.</p>
+  </section>
+
+  <section class="faq reveal">
+    <h2>Quick questions</h2>
+    <details><summary>Does it work in Google Sheets as well as Excel?</summary>
+    <p>Yes. Upload the .xlsx file to Google Drive and open it with Google Sheets, or use it in Excel as downloaded.</p></details>
+    <details><summary>I am paid weekly or monthly — does it still work?</summary>
+    <p>Use the two columns for any two pay periods, or put everything in Paycheck 1 for a monthly salary. For a per-paycheck planner with bills checklist, see the Paycheck Budget Template.</p></details>
+    <details><summary>Why split rent across both checks?</summary>
+    <p>So neither paycheck carries the whole rent alone. Setting half aside from the first check is what stops the second check feeling impossible.</p></details>
+    <details><summary>Is there a fuller paid version?</summary>
+    <p>Not yet. The free file on this page is the whole product today. A fuller version may come later; if it does, this free file stays free and stays yours.</p></details>
+  </section>
+
+  <figure class="band reveal">
+    <img src="assets/img/band-closing.jpg" width="1600" height="685" loading="lazy" alt="Calm workspace at dusk with a closed laptop, an open notebook and a warm desk lamp">
+    <figcaption class="band-cta"><p>Your numbers, in one file you own.</p><a class="btn white" href="#get-template">Get the free worksheet</a></figcaption>
+  </figure>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    CentSheets (test build) · Free spreadsheet templates for money &amp; small business ·
+    <a href="privacy.html">Privacy</a><br>
+    Templates are bookkeeping and budgeting aids, not financial or tax advice.
+  </div>
+</footer>
+<script src="assets/js/ui.js" defer></script>
+</body>
+</html>
