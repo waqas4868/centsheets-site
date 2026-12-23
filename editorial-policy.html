@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editorial Policy — CentSheets</title>
+<meta name="description" content="How CentSheets chooses, builds, tests, and updates its free spreadsheet templates.">
+<style>
+:root{
+--green:#1F5436;--green-deep:#14351F;--green-link:#1F6F43;
+--cream:#FAF7F0;--ink:#22302A;--muted:#5A6B5E;--line:#E4DCC9;--card:#FFFFFF;--focus:#2E7D4F;
+--shadow-sm:0 1px 2px rgba(20,53,31,.06),0 6px 16px -8px rgba(20,53,31,.14);
+--r-lg:20px}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+a{color:var(--green-link)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--green-deep);text-decoration:none}
+.logo span{color:var(--green-link)}
+header.site nav a{text-decoration:none;font-size:15px;font-weight:600;color:var(--ink)}
+header.site nav a:hover{color:var(--green-link);text-decoration:underline}
+main .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:30px 32px;margin:36px 0 8px}
+h1{font-size:clamp(1.7rem,4vw,2.1rem);letter-spacing:-.01em;color:var(--green-deep);margin:0 0 14px}
+.card p{margin:0 0 14px}
+.card p:last-child{margin-bottom:0}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 30px;font-size:14px;color:var(--muted);background:#fff}
+@media (max-width:560px){main .card{padding:22px 20px}}
+
+/* ---- v2 upgrade: vendored fonts, logo lockup, motion, photo bands ---- */
+@font-face{font-family:'Inter';src:url('assets/fonts/inter-var-latin-ext.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';src:url('assets/fonts/inter-var-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-var-latin-ext.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-var-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+h1,h2{font-family:'Fraunces',Georgia,'Times New Roman',serif;font-weight:600}
+.logo{font-family:'Fraunces',Georgia,serif;display:inline-flex;align-items:center;gap:10px}
+.logo img{width:34px;height:34px;flex:none}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.btn:hover::after{left:140%}
+html.reveal-on .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease var(--d,0ms),transform .7s ease var(--d,0ms)}
+html.reveal-on .reveal.in{opacity:1;transform:none}
+.band{position:relative;border-radius:var(--r-lg);overflow:hidden;margin:30px 0 6px;box-shadow:var(--shadow-lg)}
+.band img{display:block;width:100%;height:300px;object-fit:cover}
+.band .band-cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(20,53,31,.85));color:#fff;padding:52px 26px 18px;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600}
+.band .band-cta{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(transparent,rgba(20,53,31,.88));padding:52px 26px 20px}
+.band .band-cta p{margin:0;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600;color:#fff}
+.faq-body{overflow:hidden;transition:height .35s ease}
+@media (prefers-reduced-motion:reduce){html.reveal-on .reveal{opacity:1;transform:none;transition:none}}
+</style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W3KSG76LVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-W3KSG76LVM');</script>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/logo/logo-mark.svg" alt="" width="34" height="34">Cent<span>Sheets</span></a>
+    <nav><a href="index.html">Home</a></nav>
+  </div>
+</header>
+<main class="wrap"><div class="card"><h1>Editorial Policy</h1><p>CentSheets publishes free spreadsheet templates and short guides that explain how to use them. This policy describes how that content is made.</p>
+<h2>Choosing topics</h2>
+<p>We build templates for problems people actually search for and repeatedly struggle with — budgeting by paycheck, chasing unpaid invoices, tracking stock, logging mileage. We do not publish a template just to fill a category.</p>
+<h2>Accuracy</h2>
+<p>Every formula is tested against independently calculated expected values before publishing, and the example numbers on the page come from the template itself. Disclaimers are included where a template touches tax, payroll, or rates that change over time. If we find an error after publishing, we fix the file and the page.</p>
+<h2>Free means free</h2>
+<p>When a page says a template is free, the complete file is downloadable or copyable without payment and without an email address. We do not advertise a free template and then gate the working part.</p>
+<h2>Updates</h2>
+<p>Pages are updated when templates change, when a rate or rule referenced in a guide changes, or when a reader reports a problem we can verify.</p>
+<p>See also our <a href="ai-policy.html">AI policy</a> and <a href="image-credits.html">image credits</a>.</p></div></main>
+<footer class="site">
+  <div class="wrap">CentSheets · <a href="index.html">Home</a></div>
+</footer>
+<script src="assets/js/ui.js" defer></script>
+</body>
+</html>

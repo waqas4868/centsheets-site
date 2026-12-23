@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sinking Funds Tracker Template (Free) — CentSheets</title>
-<meta name="description" content="Free sinking funds tracker template for Google Sheets and Excel. Plan predictable future expenses with automatic remaining, progress and save-per-month for up to 20 funds.">
+<meta name="description" content="Free sinking funds tracker template for Google Sheets and Excel. Tell it the due date and it works out save-per-month and per-paycheck for up to 20 funds, with a deposit log.">
 <style>
 :root{
 --green:#1F5436;--green-deep:#14351F;--green-link:#1F6F43;--green-hover:#185A36;
@@ -117,6 +117,11 @@ html.reveal-on .reveal.in{opacity:1;transform:none}
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Sinking Funds Tracker Template (Free) — CentSheets">
+<meta property="og:description" content="Free sinking funds tracker template for Google Sheets and Excel. Tell it the due date and it works out save-per-month and per-paycheck for up to 20 funds, with a deposit log.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://centsheets-chi.vercel.app/sinking-funds-tracker.html">
+<meta property="og:image" content="https://centsheets-chi.vercel.app/assets/img/hero-sinking-funds.jpg">
 </head>
 <body>
 <header class="site">
@@ -153,13 +158,13 @@ html.reveal-on .reveal.in{opacity:1;transform:none}
       <table>
         <tr><th>Fund</th><th>Target</th><th>Saved</th><th>Remaining</th><th>Progress</th><th>Save / Month</th></tr>
         <tr><td>Car repairs (example)</td><td>$1,200.00</td><td>$450.00</td><td>$750.00</td><td>37.5%</td><td>$125.00</td></tr>
-        <tr><td>Christmas &amp; gifts (example)</td><td>$800.00</td><td>$320.00</td><td>$480.00</td><td>40.0%</td><td>$60.00</td></tr>
+        <tr><td>Christmas &amp; gifts (example)</td><td>$800.00</td><td>$320.00</td><td>$480.00</td><td>40.0%</td><td>$40.00</td></tr>
         <tr><td>Annual insurance (example)</td><td>$960.00</td><td>$720.00</td><td>$240.00</td><td>75.0%</td><td>$80.00</td></tr>
-        <tr class="total"><td>Summary (5 funds)</td><td>$6,860.00</td><td>$2,990.00</td><td>$3,870.00</td><td>43.6%</td><td>$515.00</td></tr>
+        <tr class="total"><td>Summary (5 funds)</td><td>$6,860.00</td><td>$2,990.00</td><td>$3,870.00</td><td>43.6%</td><td>$495.00</td></tr>
       </table>
       </div>
     </div>
-    <p class="caption">Preview of the actual free template, with its example funds. Monthly amounts update as you save.</p>
+    <p class="caption">Preview of the actual free template, with its example funds. Example as of 23 Dec 2026. Monthly amounts come from each fund's due date and update as you log deposits.</p>
   </section>
 
   <section class="block reveal">
@@ -167,9 +172,9 @@ html.reveal-on .reveal.in{opacity:1;transform:none}
     <p>Sinking funds turn “unexpected” bills into monthly line items. Once, then on payday:</p>
     <div class="howto-wrap">
     <ol class="howto">
-      <li><b>List predictable future expenses</b> — car, gifts, vacation, insurance, home repairs — with target and months left.</li>
+      <li><b>List predictable future expenses</b> — car, gifts, vacation, insurance, home repairs — with target and due date.</li>
       <li><b>Read Save Per Month per fund.</b> The summary total is the one transfer to make on payday.</li>
-      <li><b>Update Saved So Far monthly</b> and watch progress bars fill instead of credit cards.</li>
+      <li><b>Log each deposit on the Deposit Log tab</b> and watch progress bars fill instead of credit cards.</li>
     </ol>
     </div>
     <p class="note">That is the whole system: predictable expenses, pre-funded monthly, no December panic.</p>
@@ -183,9 +188,9 @@ html.reveal-on .reveal.in{opacity:1;transform:none}
   <section class="block wide reveal">
     <h2>What’s inside the free template</h2>
     <ul class="inside">
-      <li><span class="check" aria-hidden="true">✓</span><span><b>Sinking Funds tab</b> — target, saved, months left for up to 20 funds.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Sinking Funds tab</b> — target, starting saved and due date for up to 20 funds, plus a Deposit Log tab.</span></li>
       <li><span class="check" aria-hidden="true">✓</span><span><b>Automatic Remaining + Progress</b> — how far each fund has to go.</span></li>
-      <li><span class="check" aria-hidden="true">✓</span><span><b>Save Per Month per fund</b> — remaining divided by months left, always current.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Save Per Month per fund</b> — remaining divided by months until the due date, plus a per-paycheck (biweekly) amount and Funded / Past due / Behind status.</span></li>
       <li><span class="check" aria-hidden="true">✓</span><span><b>Summary tab</b> — total target, saved, remaining and the one monthly transfer amount.</span></li>
     </ul>
     <div class="cta-band">
@@ -221,8 +226,8 @@ html.reveal-on .reveal.in{opacity:1;transform:none}
 
 <footer class="site">
   <div class="wrap">
-    CentSheets (test build) · Free spreadsheet templates for money &amp; small business ·
-    <a href="privacy.html">Privacy</a><br>
+    CentSheets · Free spreadsheet templates for money &amp; small business ·
+    <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="editorial-policy.html">Editorial policy</a> · <a href="ai-policy.html">AI policy</a> · <a href="image-credits.html">Image credits</a> · <a href="privacy.html">Privacy</a><br>
     Templates are bookkeeping and budgeting aids, not financial or tax advice.
   </div>
 </footer>

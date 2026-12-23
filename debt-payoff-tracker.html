@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Debt Payoff Tracker Template for Google Sheets (Free) — CentSheets</title>
-<meta name="description" content="Free debt payoff tracker template for Google Sheets and Excel. Track balances, minimums and extra payments with automatic progress and months-to-clear estimates for up to 20 debts.">
+<meta name="description" content="Free debt payoff tracker template for Google Sheets and Excel. Interest-aware snowball vs avalanche simulation: debt-free date, first debt cleared, and total interest for each method (simulation covers 10 debts).">
 <style>
 :root{
 --green:#1F5436;--green-deep:#14351F;--green-link:#1F6F43;--green-hover:#185A36;
@@ -117,6 +117,11 @@ html.reveal-on .reveal.in{opacity:1;transform:none}
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Debt Payoff Tracker Template for Google Sheets (Free) — CentSheets">
+<meta property="og:description" content="Free debt payoff tracker template for Google Sheets and Excel. Interest-aware snowball vs avalanche simulation: debt-free date, first debt cleared, and total interest for each method (simulation covers 10 debts).">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://centsheets-chi.vercel.app/debt-payoff-tracker.html">
+<meta property="og:image" content="https://centsheets-chi.vercel.app/assets/img/hero-debt.jpg">
 </head>
 <body>
 <header class="site">
@@ -135,7 +140,7 @@ html.reveal-on .reveal.in{opacity:1;transform:none}
     <div>
       <p class="cluster">Personal money · Debt payoff</p>
       <h1>Debt Payoff Tracker Template for Google Sheets</h1>
-      <p class="lede">Debt feels endless when it is one blurry number. List each balance, what you pay monthly, and watch paid-so-far and progress move — with an honest estimate of when each debt clears.</p>
+      <p class="lede">Debt feels endless when it is one blurry number. List each balance, what you pay monthly, and watch paid-so-far and progress move — and see your estimated debt-free date under snowball vs avalanche — interest included.</p>
       <div class="cta-row">
         <a class="btn" href="templates/debt-payoff-tracker.xlsx" download>Get the free debt payoff tracker</a>
         <span class="note">Excel file · Opens in Google Sheets · Free · Yours to keep</span>
@@ -151,24 +156,24 @@ html.reveal-on .reveal.in{opacity:1;transform:none}
       <div class="bar">Debts — preview of the free template</div>
       <div class="tablewrap">
       <table>
-        <tr><th>Debt</th><th>Current Balance</th><th>Monthly Payment</th><th>Paid So Far</th><th>Progress</th><th>Est. Months</th></tr>
-        <tr><td>Store card (example)</td><td>$1,850.00</td><td>$155.00</td><td>$550.00</td><td>22.9%</td><td>12</td></tr>
-        <tr><td>Personal loan (example)</td><td>$4,200.00</td><td>$120.00</td><td>$800.00</td><td>16.0%</td><td>35</td></tr>
-        <tr><td>Credit card (example)</td><td>$640.00</td><td>$100.00</td><td>$560.00</td><td>46.7%</td><td>7</td></tr>
+        <tr><th>Debt</th><th>Current Balance</th><th>Monthly Payment</th><th>Paid So Far</th><th>Progress</th><th>APR</th></tr>
+        <tr><td>Store card (example)</td><td>$1,850.00</td><td>$55.00 min</td><td>$550.00</td><td>22.9%</td><td>24.99%</td></tr>
+        <tr><td>Personal loan (example)</td><td>$4,200.00</td><td>$120.00</td><td>$800.00</td><td>16.0%</td><td>11.50%</td></tr>
+        <tr><td>Credit card (example)</td><td>$640.00</td><td>$35.00 min</td><td>$560.00</td><td>46.7%</td><td>19.99%</td></tr>
         <tr class="total"><td>Summary (3 debts)</td><td>$6,690.00 left</td><td>$375.00/mo</td><td>$1,910.00 paid</td><td>22.2%</td><td>—</td></tr>
       </table>
       </div>
     </div>
-    <p class="caption">Preview of the actual free template, with its example rows. Months-to-clear is a simple estimate and ignores interest.</p>
+    <p class="caption">Preview of the actual free template, with its example rows. Fictional example at $375/month total: snowball debt-free in 21 months (first debt cleared month 4, interest $877.26); avalanche also 21 months (first cleared month 10, interest $856.76). Estimates, not guarantees.</p>
   </section>
 
   <section class="block reveal">
-    <h2>One small action: attack the smallest balance first</h2>
+    <h2>One small action: pick your method, then let the schedule roll</h2>
     <p>The snowball method works because early wins keep you going. Once, then monthly:</p>
     <div class="howto-wrap">
     <ol class="howto">
       <li><b>List every debt</b> with its balance, APR and minimum payment — the whole picture on one screen.</li>
-      <li><b>Pay minimums on everything, extra on the smallest balance.</b> In the example, the $640 credit card clears in about 7 months.</li>
+      <li><b>Pay minimums on everything, extra on the smallest balance.</b> In the example, snowball clears the $640 credit card in month 4; avalanche clears the store card first in month 10 and saves $20.50 more interest.</li>
       <li><b>Roll each cleared payment into the next debt</b> and update Current Balance monthly to watch progress move.</li>
     </ol>
     </div>
@@ -183,10 +188,10 @@ html.reveal-on .reveal.in{opacity:1;transform:none}
   <section class="block wide reveal">
     <h2>What’s inside the free template</h2>
     <ul class="inside">
-      <li><span class="check" aria-hidden="true">✓</span><span><b>Debts tab</b> — starting and current balance, APR, minimum and extra payment, with room for 20 debts.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Debts tab</b> — starting and current balance, APR and minimum payment for up to 20 debts (simulation covers the first 10), plus your total monthly amount.</span></li>
       <li><span class="check" aria-hidden="true">✓</span><span><b>Automatic Paid So Far and Progress</b> — how much of each debt is already behind you.</span></li>
-      <li><span class="check" aria-hidden="true">✓</span><span><b>Estimated months to clear</b> — balance divided by monthly payment, rounded up (ignores interest; a guide, not a promise).</span></li>
-      <li><span class="check" aria-hidden="true">✓</span><span><b>Summary tab</b> — total starting and current balance, total paid, overall progress and total monthly payment.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Snowball + Avalanche schedules</b> — month-by-month, interest-aware (balance x APR/12), minimums first, extra to the target debt, leftover cascades the same month.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Summary tab</b> — debt-free month and date, first debt cleared, total interest per method, and interest saved versus paying minimums only.</span></li>
       <li><span class="check" aria-hidden="true">✓</span><span><b>Read me tab</b> — the snowball method explained inside the file. Example rows are marked “(example)”.</span></li>
     </ul>
     <div class="cta-band">
@@ -207,11 +212,11 @@ html.reveal-on .reveal.in{opacity:1;transform:none}
     <details><summary>Does it work in Google Sheets as well as Excel?</summary>
     <p>Yes. Upload the .xlsx file to Google Drive and open it with Google Sheets, or use it in Excel as downloaded. The formulas are standard ones that work in either.</p></details>
     <details><summary>How accurate is the months-to-clear estimate?</summary>
-    <p>It divides current balance by monthly payment and rounds up, ignoring interest — so real payoff takes somewhat longer on high-APR debts. Treat it as a planning guide and update balances monthly.</p></details>
+    <p>The simulation charges monthly interest (balance x APR/12), pays minimums first, then rolls extra money to the target debt. It assumes fixed minimums and no new purchases, fees or rate changes, so treat the debt-free date as an estimate and update balances monthly.</p></details>
     <details><summary>Snowball or avalanche — which should I use?</summary>
-    <p>The template supports either: smallest balance first (snowball, for motivation) or highest APR first (avalanche, cheapest overall). The extra-payment column is where your chosen target gets the spare money.</p></details>
+    <p>Both schedules are built in: smallest balance first (snowball, earlier first win) or highest APR first (avalanche, cheapest or equal). The summary prices the choice in interest so your chosen target gets the spare money.</p></details>
     <details><summary>How many debts does it hold?</summary>
-    <p>Formulas are pre-filled for 20 debts in the free version, which covers cards, loans and store accounts for most households.</p></details>
+    <p>The list holds 20 debts; the month-by-month simulation covers the first 10 listed, which covers cards, loans and store accounts for most households.</p></details>
     <details><summary>Is there a fuller paid version?</summary>
     <p>Not yet. The free file on this page is the whole product today: debt list plus summary. A fuller version may come later; if it does, this free file stays free and stays yours.</p></details>
   </section>
@@ -224,8 +229,8 @@ html.reveal-on .reveal.in{opacity:1;transform:none}
 
 <footer class="site">
   <div class="wrap">
-    CentSheets (test build) · Free spreadsheet templates for money &amp; small business ·
-    <a href="privacy.html">Privacy</a><br>
+    CentSheets · Free spreadsheet templates for money &amp; small business ·
+    <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="editorial-policy.html">Editorial policy</a> · <a href="ai-policy.html">AI policy</a> · <a href="image-credits.html">Image credits</a> · <a href="privacy.html">Privacy</a><br>
     Templates are bookkeeping and budgeting aids, not financial or tax advice.
   </div>
 </footer>
