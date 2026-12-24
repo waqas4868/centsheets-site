@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory Tracker Google Sheets Guide: Stock Value + Reorder Flags (Free) — CentSheets</title>
+<meta name="description" content="Use an inventory tracker google sheets style: free Excel file that opens in Sheets, with stock value at cost, low-stock status, and reorder suggestions.">
+<style>
+:root{
+--green:#1F5436;--green-deep:#14351F;--green-link:#1F6F43;--green-hover:#185A36;
+--cream:#FAF7F0;--ink:#22302A;--muted:#5A6B5E;--line:#E4DCC9;--card:#FFFFFF;--tint:#EDF5EA;--focus:#2E7D4F;
+--accent:#1F5436;--accent-tint:#EDF5EA;--accent-line:#D8E6D2;
+--shadow-sm:0 1px 2px rgba(20,53,31,.06),0 6px 16px -8px rgba(20,53,31,.14);
+--shadow-lg:0 2px 4px rgba(20,53,31,.05),0 24px 48px -16px rgba(20,53,31,.28);
+--r-lg:20px;--r-md:16px;--r-sm:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+a{color:var(--green-link)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--green-deep);text-decoration:none}
+.logo span{color:var(--green-link)}
+nav a{margin-left:18px;text-decoration:none;font-size:15px;font-weight:600;color:var(--ink)}
+nav a:hover{color:var(--green-link);text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:44px 0 8px}
+.cluster{display:inline-block;background:var(--accent-tint);color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin:0 0 16px}
+h1{font-size:clamp(1.85rem,4.2vw,2.55rem);line-height:1.14;letter-spacing:-.015em;margin:0 0 12px;color:var(--green-deep)}
+h2{font-size:clamp(1.4rem,3vw,1.7rem);letter-spacing:-.01em;color:var(--green-deep);margin:0 0 10px}
+.lede{font-size:17.5px;color:#37463C;max-width:600px;margin:0 0 20px}
+.btn{display:inline-block;background:var(--green);color:#fff;padding:13px 26px;border-radius:var(--r-sm);text-decoration:none;font-weight:700;font-size:16px;box-shadow:var(--shadow-sm);transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+.btn:hover{background:var(--green-hover);transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+.btn.white{background:#fff;color:var(--green);box-shadow:var(--shadow-sm)}
+.btn.white:hover{background:var(--tint)}
+.cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0 4px}
+.hero-media{margin:0}
+.hero-media img{display:block;width:100%;height:100%;max-height:500px;object-fit:cover;object-position:top;border-radius:var(--r-lg);box-shadow:var(--shadow-lg)}
+section.block{padding:30px 0 4px;max-width:820px}
+section.block.wide{max-width:none}
+.sheet{background:#fff;border:1px solid #c9d4c6;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-lg);margin:18px 0 8px}
+.sheet .bar{background:#EDF5EA;padding:10px 14px;font-size:13px;font-weight:700;color:#1F6F43;border-bottom:1px solid #dbe5d8}
+.sheet table{border-collapse:collapse;width:100%;font-size:14px}
+.sheet th{background:#1F6F43;color:#fff;text-align:left;padding:9px 12px;font-weight:600;white-space:nowrap}
+.sheet td{border-top:1px solid #e3e8e0;padding:8px 12px;white-space:nowrap}
+.sheet tr.total td{font-weight:700;background:#EDF5EA}
+.pill{display:inline-block;padding:1px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.pill.paid{background:#dcefe0;color:#1F6F43}
+.pill.open{background:#fdf0d3;color:#8a6d1a}
+.pill.over{background:#fbe0e0;color:#a02c2c}
+.caption{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.howto-wrap{counter-reset:step}
+ol.howto{list-style:none;padding:0;margin:16px 0 0;max-width:820px}
+ol.howto li{counter-increment:step;position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px 18px 74px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+ol.howto li::before{content:counter(step);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.quote{background:#fff;border-left:4px solid var(--accent);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:14px 18px;font-size:15.5px;max-width:820px;margin:0 0 14px 74px;box-shadow:var(--shadow-sm)}
+ul.inside{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;max-width:1000px}
+ul.inside li{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;display:flex;gap:12px;box-shadow:var(--shadow-sm);font-size:15.5px}
+.check{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-tint);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px}
+.cta-band{background:var(--accent-tint);border:1px solid var(--accent-line);border-radius:var(--r-lg);padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0 4px;max-width:1000px}
+.cta-band p{margin:0;font-weight:600;color:var(--green-deep)}
+.getbox{background:linear-gradient(135deg,#1F5436,#14351F);border-radius:var(--r-lg);padding:30px;margin:30px 0;max-width:820px;color:#EAF3EA;box-shadow:var(--shadow-lg)}
+.getbox h2{color:#fff;margin-top:0}
+.getbox .note{color:#C4D8C6}
+.optin{background:var(--card);border:1px dashed var(--green);border-radius:var(--r-lg);padding:20px 22px;margin:24px 0;max-width:560px;box-shadow:var(--shadow-sm)}
+.optin label{font-weight:700;display:block;margin-bottom:8px}
+.optin .row{display:flex;gap:8px;flex-wrap:wrap}
+.optin input{flex:1;min-width:200px;padding:11px;border:1px solid #b7c9b1;border-radius:var(--r-sm);font-size:15px}
+.optin button{background:var(--green);color:#fff;border:0;padding:11px 18px;border-radius:var(--r-sm);font-weight:700}
+.optin small{display:block;margin-top:8px;color:var(--muted)}
+.faq{max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.faq summary{font-weight:700;cursor:pointer;color:var(--green-deep);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;font-weight:800;color:var(--accent);line-height:1}
+.faq details[open ] summary::after{content:"–"}
+.faq details p{margin:10px 0 2px;color:#37463C}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 30px;font-size:14px;color:var(--muted);background:#fff}
+.note{font-size:14px;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+@media (max-width:860px){
+.hero{grid-template-columns:1fr;gap:26px;padding:32px 0 4px}
+.hero-media img{max-height:420px}
+.quote{margin-left:0}
+nav a{margin-left:12px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{transition:none!important}}
+
+/* ---- v2 upgrade: vendored fonts, logo lockup, motion, photo bands ---- */
+@font-face{font-family:'Inter';src:url('assets/fonts/inter-var-latin-ext.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';src:url('assets/fonts/inter-var-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-var-latin-ext.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-var-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+h1,h2{font-family:'Fraunces',Georgia,'Times New Roman',serif;font-weight:600}
+.logo{font-family:'Fraunces',Georgia,serif;display:inline-flex;align-items:center;gap:10px}
+.logo img{width:34px;height:34px;flex:none}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.btn:hover::after{left:140%}
+html.reveal-on .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease var(--d,0ms),transform .7s ease var(--d,0ms)}
+html.reveal-on .reveal.in{opacity:1;transform:none}
+.band{position:relative;border-radius:var(--r-lg);overflow:hidden;margin:30px 0 6px;box-shadow:var(--shadow-lg)}
+.band img{display:block;width:100%;height:300px;object-fit:cover}
+.band .band-cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(20,53,31,.85));color:#fff;padding:52px 26px 18px;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600}
+.band .band-cta{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(transparent,rgba(20,53,31,.88));padding:52px 26px 20px}
+.band .band-cta p{margin:0;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600;color:#fff}
+.faq-body{overflow:hidden;transition:height .35s ease}
+@media (prefers-reduced-motion:reduce){html.reveal-on .reveal{opacity:1;transform:none;transition:none}}
+</style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W3KSG76LVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-W3KSG76LVM');</script>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Inventory Tracker Google Sheets Guide: Stock Value + Reorder Flags (Free) — CentSheets">
+<meta property="og:description" content="Use an inventory tracker google sheets style: free Excel file that opens in Sheets, with stock value at cost, low-stock status, and reorder suggestions.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://centsheets-chi.vercel.app/inventory-tracker-google-sheets.html">
+<meta property="og:image" content="https://centsheets-chi.vercel.app/assets/img/hero-inventory.jpg">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/logo/logo-mark.svg" alt="" width="34" height="34">Cent<span>Sheets</span></a>
+    <nav>
+      <a href="invoice-tracker.html">Invoice Tracker</a>
+      <a href="expense-bookkeeping-sheet.html">Bookkeeping Sheet</a>
+      <a href="paycheck-budget-template.html">Paycheck Budget</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="cluster">Small business · Inventory</p>
+      <h1>Inventory Tracker Google Sheets: Know Your Stock Value</h1>
+      <p class="lede">An inventory tracker google sheets setup answers three questions before you reorder: what is in stock, what is it worth at cost, and what is about to run out. This free file does all three — download it, upload to Drive, and open it in Google Sheets.</p>
+      <div class="cta-row">
+        <a class="btn" href="templates/inventory-tracker.xlsx" download>Get the free inventory tracker</a>
+        <span class="note">Excel file · Opens in Google Sheets · Free · Yours to keep</span>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <img src="assets/img/hero-inventory.jpg" width="1200" height="1800" fetchpriority="high" alt="Shelves of boxed stock in a small warehouse with a clipboard">
+    </figure>
+  </section>
+
+  <section class="block wide reveal">
+    <div class="sheet" role="img" aria-label="Preview table with example figures">
+      <div class="bar">Inventory preview — example from the free tracker</div>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Measure</th><th>Example</th></tr>
+        <tr><td>Products listed</td><td>6 of 100 rows</td></tr>
+        <tr><td>Units on hand</td><td>201</td></tr>
+        <tr><td>Stock value at cost</td><td>$648.70</td></tr>
+        <tr><td>Low stock / out of stock</td><td>2 low · 1 out</td></tr>
+        <tr class="total"><td>Suggested reorder units</td><td>46</td></tr>
+      </table>
+      </div>
+    </div>
+    <p class="caption">Example figures from the free inventory tracker. Status and reorder suggestions update as quantities change.</p>
+  </section>
+
+  <section class="block reveal">
+    <h2>Why stock value at cost is the number owners miss</h2>
+    <p>Most small inventory lists count units and stop. Units do not pay rent; cash tied up in stock does the opposite. An inventory tracker google sheets workflow should show stock value at cost — quantity multiplied by unit cost, summed across every product. In the example, 201 units across six products are worth $648.70 at cost. That figure belongs in every conversation about reordering, pricing, and how much cash the shelves are holding hostage.</p>
+    <p>Value at cost also disciplines buying. When a supplier offers a bulk discount, the tracker shows what the extra units do to total stock value before you commit. Slow stock stops being invisible the moment it has a dollar figure attached.</p>
+  </section>
+  <section class="block reveal">
+    <h2>Reorder points turn panic into a routine</h2>
+    <p>Each product row carries a reorder level: the quantity at which you should order more. Status flags do the watching — in stock, low, or out — and a reorder suggestion calculates how many units bring you back to a sensible level. The example flags two products low, one out, and suggests 46 units across the range. Checking inventory becomes reading flags instead of counting shelves.</p>
+    <p>Set reorder levels from lead time, not gut feel. If a supplier takes a week and you sell three a day, a reorder level below 21 guarantees a gap. The inventory tracker google sheets habit is simple: update quantities when stock moves, glance at flags weekly, order before the out-of-stock flag appears.</p>
+  </section>
+  <section class="block reveal">
+    <h2>Setting up the file in Google Sheets</h2>
+    <p>Download the free Excel file, upload it to Google Drive, and open it with Google Sheets — formulas, status flags, and totals all carry over. There is no separate one-click Sheets copy for this template, and this page will not pretend otherwise; the download is the product, and it is free either way.</p>
+    <p>Enter SKU, product, category, supplier, unit cost, quantity on hand, and reorder level for up to 100 products. Category and supplier columns pay off later: filter by supplier to build an order in seconds, or by category to see which part of the range holds the most cash. Consistent SKUs matter — one product, one SKU, every time.</p>
+  </section>
+  <section class="block reveal">
+    <h2>Keeping quantities honest</h2>
+    <p>An inventory tracker google sheets file is only as good as its last update. Record stock in when deliveries arrive and stock out when orders ship, ideally the same day. A monthly spot-count of your ten most valuable lines catches shrinkage, damage, and plain typos before they compound into a wrong reorder.</p>
+    <p>When counts disagree with the sheet, fix the sheet and note why. Repeated shortages on one line are a process problem — picking errors, unrecorded samples, damage — and the tracker is how you notice the pattern early enough to fix it cheaply.</p>
+  </section>
+  <section class="block reveal">
+    <h2>What this tracker deliberately does not do</h2>
+    <p>It does not scan barcodes, sync with a shop platform, or value stock at retail price. Those are paid-system features, and pretending a spreadsheet does them helps nobody. What it does — stock value at cost, low-stock flags, reorder suggestions for 100 products — covers the decisions most small sellers actually make each week.</p>
+    <p>When the range outgrows 100 products or multiple locations appear, that is the honest moment to evaluate dedicated inventory software, with this file's clean SKU and cost data ready to import. Until then, an inventory tracker google sheets setup you update beats a powerful system you avoid.</p>
+  </section>
+
+  <section class="block wide reveal">
+    <h2>What you get free</h2>
+    <ul class="inside">
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Stock value at cost</b> — cash on the shelves, always visible.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Status flags</b> — in stock, low, and out, from your reorder levels.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Reorder suggestions</b> — units to order, calculated per product.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>100 products</b> — SKU, category, supplier, cost, quantity.</span></li>
+    </ul>
+    <div class="cta-band">
+      <p>Excel file · Opens in Google Sheets · Free · Yours to keep</p>
+      <a class="btn" href="#get-template">Get the free inventory tracker</a>
+    </div>
+  </section>
+
+  <section class="getbox reveal" id="get-template">
+    <h2>Get the free inventory tracker</h2>
+    <p>Download the free inventory tracker as an Excel file — upload it to Google Drive and open with Google Sheets, or use it in Excel. No one-click Sheets copy exists for this template; the download is the free product.</p>
+    <a class="btn white" href="templates/inventory-tracker.xlsx" download>Get the free inventory tracker</a>
+    <p class="note">No sign-up, no email wall — this page itself does not collect any information.</p>
+  </section>
+
+  <section class="faq reveal">
+    <h2>Quick questions</h2>
+    <details><summary>Is there a one-click Google Sheets copy?</summary>
+    <p>No. Download the Excel file and open it in Google Sheets via Drive upload — all formulas and flags work there. This page does not promise a copy link that does not exist.</p></details>
+    <details><summary>How do I set reorder levels?</summary>
+    <p>Daily sales multiplied by supplier lead-time days, plus a small buffer. If you sell three a day and delivery takes a week, reorder before you fall below about 21 units.</p></details>
+    <details><summary>Stock value at cost or retail?</summary>
+    <p>At cost — it shows cash tied up in stock, which is the number reordering and pricing decisions need.</p></details>
+    <details><summary>How many products fit?</summary>
+    <p>100 product rows, with category and supplier filters for building orders.</p></details>
+  </section>
+
+  <section class="block reveal">
+    <h2>Keep going</h2>
+    <p>Related free templates and guides: <a href="inventory-tracker.html">Inventory Tracker Template</a> · <a href="sales-tracker.html">Sales Tracker Template</a> · <a href="small-business-budget-spreadsheet-template.html">Small Business Budget Spreadsheet Template</a> · <a href="invoice-tracker-spreadsheet.html">Invoice Tracker Spreadsheet</a>.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    CentSheets · Free spreadsheet templates for money &amp; small business ·
+    <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="editorial-policy.html">Editorial policy</a> · <a href="ai-policy.html">AI policy</a> · <a href="image-credits.html">Image credits</a> · <a href="privacy.html">Privacy</a><br>
+    Templates are bookkeeping and budgeting aids, not financial or tax advice.
+  </div>
+</footer>
+<script src="assets/js/ui.js" defer></script>
+</body>
+</html>

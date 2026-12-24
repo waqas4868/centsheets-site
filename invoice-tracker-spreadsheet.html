@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Tracker Spreadsheet With Aging Buckets (Free) — CentSheets</title>
+<meta name="description" content="An invoice tracker spreadsheet that shows who owes you, how many days late each invoice is, and aging buckets — free Excel download, honest Google Sheets note.">
+<style>
+:root{
+--green:#1F5436;--green-deep:#14351F;--green-link:#1F6F43;--green-hover:#185A36;
+--cream:#FAF7F0;--ink:#22302A;--muted:#5A6B5E;--line:#E4DCC9;--card:#FFFFFF;--tint:#EDF5EA;--focus:#2E7D4F;
+--accent:#1F5436;--accent-tint:#EDF5EA;--accent-line:#D8E6D2;
+--shadow-sm:0 1px 2px rgba(20,53,31,.06),0 6px 16px -8px rgba(20,53,31,.14);
+--shadow-lg:0 2px 4px rgba(20,53,31,.05),0 24px 48px -16px rgba(20,53,31,.28);
+--r-lg:20px;--r-md:16px;--r-sm:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+a{color:var(--green-link)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--green-deep);text-decoration:none}
+.logo span{color:var(--green-link)}
+nav a{margin-left:18px;text-decoration:none;font-size:15px;font-weight:600;color:var(--ink)}
+nav a:hover{color:var(--green-link);text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:44px 0 8px}
+.cluster{display:inline-block;background:var(--accent-tint);color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin:0 0 16px}
+h1{font-size:clamp(1.85rem,4.2vw,2.55rem);line-height:1.14;letter-spacing:-.015em;margin:0 0 12px;color:var(--green-deep)}
+h2{font-size:clamp(1.4rem,3vw,1.7rem);letter-spacing:-.01em;color:var(--green-deep);margin:0 0 10px}
+.lede{font-size:17.5px;color:#37463C;max-width:600px;margin:0 0 20px}
+.btn{display:inline-block;background:var(--green);color:#fff;padding:13px 26px;border-radius:var(--r-sm);text-decoration:none;font-weight:700;font-size:16px;box-shadow:var(--shadow-sm);transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+.btn:hover{background:var(--green-hover);transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+.btn.white{background:#fff;color:var(--green);box-shadow:var(--shadow-sm)}
+.btn.white:hover{background:var(--tint)}
+.cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0 4px}
+.hero-media{margin:0}
+.hero-media img{display:block;width:100%;height:100%;max-height:500px;object-fit:cover;object-position:top;border-radius:var(--r-lg);box-shadow:var(--shadow-lg)}
+section.block{padding:30px 0 4px;max-width:820px}
+section.block.wide{max-width:none}
+.sheet{background:#fff;border:1px solid #c9d4c6;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-lg);margin:18px 0 8px}
+.sheet .bar{background:#EDF5EA;padding:10px 14px;font-size:13px;font-weight:700;color:#1F6F43;border-bottom:1px solid #dbe5d8}
+.sheet table{border-collapse:collapse;width:100%;font-size:14px}
+.sheet th{background:#1F6F43;color:#fff;text-align:left;padding:9px 12px;font-weight:600;white-space:nowrap}
+.sheet td{border-top:1px solid #e3e8e0;padding:8px 12px;white-space:nowrap}
+.sheet tr.total td{font-weight:700;background:#EDF5EA}
+.pill{display:inline-block;padding:1px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.pill.paid{background:#dcefe0;color:#1F6F43}
+.pill.open{background:#fdf0d3;color:#8a6d1a}
+.pill.over{background:#fbe0e0;color:#a02c2c}
+.caption{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.howto-wrap{counter-reset:step}
+ol.howto{list-style:none;padding:0;margin:16px 0 0;max-width:820px}
+ol.howto li{counter-increment:step;position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px 18px 74px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+ol.howto li::before{content:counter(step);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.quote{background:#fff;border-left:4px solid var(--accent);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:14px 18px;font-size:15.5px;max-width:820px;margin:0 0 14px 74px;box-shadow:var(--shadow-sm)}
+ul.inside{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;max-width:1000px}
+ul.inside li{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;display:flex;gap:12px;box-shadow:var(--shadow-sm);font-size:15.5px}
+.check{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-tint);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px}
+.cta-band{background:var(--accent-tint);border:1px solid var(--accent-line);border-radius:var(--r-lg);padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0 4px;max-width:1000px}
+.cta-band p{margin:0;font-weight:600;color:var(--green-deep)}
+.getbox{background:linear-gradient(135deg,#1F5436,#14351F);border-radius:var(--r-lg);padding:30px;margin:30px 0;max-width:820px;color:#EAF3EA;box-shadow:var(--shadow-lg)}
+.getbox h2{color:#fff;margin-top:0}
+.getbox .note{color:#C4D8C6}
+.optin{background:var(--card);border:1px dashed var(--green);border-radius:var(--r-lg);padding:20px 22px;margin:24px 0;max-width:560px;box-shadow:var(--shadow-sm)}
+.optin label{font-weight:700;display:block;margin-bottom:8px}
+.optin .row{display:flex;gap:8px;flex-wrap:wrap}
+.optin input{flex:1;min-width:200px;padding:11px;border:1px solid #b7c9b1;border-radius:var(--r-sm);font-size:15px}
+.optin button{background:var(--green);color:#fff;border:0;padding:11px 18px;border-radius:var(--r-sm);font-weight:700}
+.optin small{display:block;margin-top:8px;color:var(--muted)}
+.faq{max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.faq summary{font-weight:700;cursor:pointer;color:var(--green-deep);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;font-weight:800;color:var(--accent);line-height:1}
+.faq details[open ] summary::after{content:"–"}
+.faq details p{margin:10px 0 2px;color:#37463C}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 30px;font-size:14px;color:var(--muted);background:#fff}
+.note{font-size:14px;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+@media (max-width:860px){
+.hero{grid-template-columns:1fr;gap:26px;padding:32px 0 4px}
+.hero-media img{max-height:420px}
+.quote{margin-left:0}
+nav a{margin-left:12px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{transition:none!important}}
+
+/* ---- v2 upgrade: vendored fonts, logo lockup, motion, photo bands ---- */
+@font-face{font-family:'Inter';src:url('assets/fonts/inter-var-latin-ext.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';src:url('assets/fonts/inter-var-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-var-latin-ext.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-var-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+h1,h2{font-family:'Fraunces',Georgia,'Times New Roman',serif;font-weight:600}
+.logo{font-family:'Fraunces',Georgia,serif;display:inline-flex;align-items:center;gap:10px}
+.logo img{width:34px;height:34px;flex:none}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.btn:hover::after{left:140%}
+html.reveal-on .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease var(--d,0ms),transform .7s ease var(--d,0ms)}
+html.reveal-on .reveal.in{opacity:1;transform:none}
+.band{position:relative;border-radius:var(--r-lg);overflow:hidden;margin:30px 0 6px;box-shadow:var(--shadow-lg)}
+.band img{display:block;width:100%;height:300px;object-fit:cover}
+.band .band-cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(20,53,31,.85));color:#fff;padding:52px 26px 18px;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600}
+.band .band-cta{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(transparent,rgba(20,53,31,.88));padding:52px 26px 20px}
+.band .band-cta p{margin:0;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600;color:#fff}
+.faq-body{overflow:hidden;transition:height .35s ease}
+@media (prefers-reduced-motion:reduce){html.reveal-on .reveal{opacity:1;transform:none;transition:none}}
+</style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W3KSG76LVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-W3KSG76LVM');</script>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Invoice Tracker Spreadsheet With Aging Buckets (Free) — CentSheets">
+<meta property="og:description" content="An invoice tracker spreadsheet that shows who owes you, how many days late each invoice is, and aging buckets — free Excel download, honest Google Sheets note.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://centsheets-chi.vercel.app/invoice-tracker-spreadsheet.html">
+<meta property="og:image" content="https://centsheets-chi.vercel.app/images/invoice-problem.jpg">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/logo/logo-mark.svg" alt="" width="34" height="34">Cent<span>Sheets</span></a>
+    <nav>
+      <a href="invoice-tracker.html">Invoice Tracker</a>
+      <a href="expense-bookkeeping-sheet.html">Bookkeeping Sheet</a>
+      <a href="paycheck-budget-template.html">Paycheck Budget</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="cluster">Small business · Invoicing</p>
+      <h1>Invoice Tracker Spreadsheet: Who Owes You, and How Late</h1>
+      <p class="lede">An invoice tracker spreadsheet earns its keep on one screen: every client, every balance, and — the part most templates skip — how many days late each unpaid invoice is, grouped into aging buckets so you chase the oldest money first.</p>
+      <div class="cta-row">
+        <a class="btn" href="templates/invoice-tracker.xlsx" download>Get the free invoice tracker spreadsheet</a>
+        <span class="note">Excel file · Opens in Google Sheets · Free · Yours to keep</span>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <img src="images/invoice-problem.jpg" width="1200" height="1800" fetchpriority="high" alt="Small business owner reviewing unpaid invoices at a desk">
+    </figure>
+  </section>
+
+  <section class="block wide reveal">
+    <div class="sheet" role="img" aria-label="Preview table with example figures">
+      <div class="bar">Invoice aging — example from the free spreadsheet</div>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Measure</th><th>Example amount</th></tr>
+        <tr><td>Invoiced</td><td>$3,105</td></tr>
+        <tr><td>Collected</td><td>$1,860</td></tr>
+        <tr><td>Outstanding</td><td>$1,245</td></tr>
+        <tr><td>Aging: Current</td><td>$370</td></tr>
+        <tr class="total"><td>Aging: 1 to 30 days overdue</td><td>$875</td></tr>
+      </table>
+      </div>
+    </div>
+    <p class="caption">Example figures from the free invoice tracker spreadsheet. Buckets update from due dates and payments as you record them.</p>
+  </section>
+
+  <section class="block reveal">
+    <h2>The question every invoice tracker spreadsheet must answer</h2>
+    <p>“Who owes me money right now, and how late is it?” A list of invoices does not answer that; an aging view does. This spreadsheet calculates days overdue for every unpaid balance and groups outstanding money into buckets — Current, 1 to 30, 31 to 60, 61 to 90, and Over 90 days. In the example, $1,245 is outstanding: $370 current and $875 sitting in the 1-to-30 bucket. One glance tells you where the stuck money lives.</p>
+    <p>Bucket labels are written as words (“1 to 30”) rather than ranges like 1-30, because spreadsheets love turning 1-30 into a date. Small detail, real trap avoided — the kind of thing that matters when the file is opened in both Excel and Google Sheets.</p>
+  </section>
+  <section class="block reveal">
+    <h2>Statuses that match real life</h2>
+    <p>Invoices are not just paid or unpaid. This invoice tracker spreadsheet uses a clear status order: Void first, then Paid (with overpayments flagged as a credit to refund, not hidden), then Overdue, then Part paid, then Open. A part-paid invoice that is also late shows as Overdue, because lateness is what needs action; a part-paid invoice not yet due shows as Part paid, so you can see progress without losing the remaining balance.</p>
+    <p>Empty rows stay blank instead of pretending to be paid, invoices without a due date are labelled rather than marked overdue, and duplicate invoice numbers are flagged. These guards sound fussy until the first month-end where they save you from chasing a client who already paid.</p>
+  </section>
+  <section class="block reveal">
+    <h2>A weekly chase routine the buckets make easy</h2>
+    <p>Once a week, open the spreadsheet and work the buckets oldest first. Over 90 and 61 to 90 get a phone call, not another polite email. 31 to 60 gets a firm reminder quoting the balance still owed — not the original invoice total, which confuses part-paid clients. 1 to 30 gets a friendly nudge with the invoice attached. Current needs nothing; that restraint is what keeps good clients good.</p>
+    <p>Record payments when the money reaches your bank, not when a client says it was sent. One row per invoice, never per payment: a second payment simply adds to the Paid cell and the balance, status, and bucket update themselves. That discipline is what makes an invoice tracker spreadsheet trustworthy at tax time.</p>
+  </section>
+  <section class="block reveal">
+    <h2>Excel download and the Google Sheets copy, honestly</h2>
+    <p>The aging upgrade lives in the free Excel download on this page. It opens in Google Sheets if you upload it to Drive, and every formula works there. There is also a one-click Google Sheets copy of the earlier invoice tracker; that copy predates the aging buckets, and the template page says so plainly. If aging matters to you — and for chasing money it should — download the spreadsheet file.</p>
+    <p>Either way the core is the same: invoiced, collected, outstanding, and overdue totals that reconcile. In the example, $3,105 invoiced minus $1,860 collected equals the $1,245 outstanding, and the aging buckets sum back to that same outstanding figure. Numbers that tie out are the difference between a tracker and a guess.</p>
+  </section>
+  <section class="block reveal">
+    <h2>Setting it up without a weekend project</h2>
+    <p>Enter invoice number, date, due date, client, description, amount, and anything already paid. The spreadsheet handles balance, days overdue, bucket, and status. Client names need consistent spelling — “Lakeside Realty” and “Lakeside realty” count as two clients to any spreadsheet — so pick one form and stick to it.</p>
+    <p>Set the as-at date when you want a snapshot for month-end or your accountant; aging is calculated as of that date, so a report you send today still reads correctly next week. Ten minutes of setup, then a two-minute weekly check. That is the whole promise of a good invoice tracker spreadsheet.</p>
+  </section>
+
+  <section class="block wide reveal">
+    <h2>What you get free</h2>
+    <ul class="inside">
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Days overdue + aging buckets</b> — Current through Over 90, summed automatically.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Real-life statuses</b> — Void, Paid, Overpaid, Overdue, Part paid, Open.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Reconciling totals</b> — invoiced, collected, outstanding, overdue tie out.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Duplicate + overpayment flags</b> — mistakes caught before clients are chased.</span></li>
+    </ul>
+    <div class="cta-band">
+      <p>Excel file · Opens in Google Sheets · Free · Yours to keep</p>
+      <a class="btn" href="#get-template">Get the free invoice tracker spreadsheet</a>
+    </div>
+  </section>
+
+  <section class="getbox reveal" id="get-template">
+    <h2>Get the free invoice tracker spreadsheet</h2>
+    <p>Download the free invoice tracker spreadsheet as an Excel file — upload it to Google Drive and open with Google Sheets, or use it in Excel. Note: the one-click Google Sheets copy on the template page predates the aging upgrade; this download is the version with buckets.</p>
+    <a class="btn white" href="templates/invoice-tracker.xlsx" download>Get the free invoice tracker spreadsheet</a>
+    <p class="note">No sign-up, no email wall — this page itself does not collect any information.</p>
+  </section>
+
+  <section class="faq reveal">
+    <h2>Quick questions</h2>
+    <details><summary>Does the Google Sheets copy have aging buckets?</summary>
+    <p>Not yet — the one-click Sheets copy is the earlier version. The Excel download on this page has days overdue and aging, and it opens in Google Sheets after upload to Drive.</p></details>
+    <details><summary>What counts as overdue?</summary>
+    <p>An unpaid balance past its due date. Due today is still Current; part-paid and late shows as Overdue so it gets chased.</p></details>
+    <details><summary>How often should I update it?</summary>
+    <p>Record invoices when sent and payments when they reach your bank, then do a two-minute bucket check once a week, oldest first.</p></details>
+    <details><summary>Is it really free?</summary>
+    <p>Yes — free download, no sign-up, no email wall.</p></details>
+  </section>
+
+  <section class="block reveal">
+    <h2>Keep going</h2>
+    <p>Related free templates and guides: <a href="invoice-tracker.html">Invoice Tracker Template</a> · <a href="expense-tracker-printable.html">Expense Tracker Printable</a> · <a href="small-business-budget-spreadsheet-template.html">Small Business Budget Spreadsheet Template</a> · <a href="bookkeeping-templates.html">Bookkeeping Templates</a>.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    CentSheets · Free spreadsheet templates for money &amp; small business ·
+    <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="editorial-policy.html">Editorial policy</a> · <a href="ai-policy.html">AI policy</a> · <a href="image-credits.html">Image credits</a> · <a href="privacy.html">Privacy</a><br>
+    Templates are bookkeeping and budgeting aids, not financial or tax advice.
+  </div>
+</footer>
+<script src="assets/js/ui.js" defer></script>
+</body>
+</html>

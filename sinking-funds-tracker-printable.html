@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinking Funds Tracker Printable: Due Dates, Not Surprises (Free) — CentSheets</title>
+<meta name="description" content="A sinking funds tracker printable for the fridge, backed by a free spreadsheet with due dates, save-per-month, per-paycheck amounts, and a deposit log.">
+<style>
+:root{
+--green:#1F5436;--green-deep:#14351F;--green-link:#1F6F43;--green-hover:#185A36;
+--cream:#FAF7F0;--ink:#22302A;--muted:#5A6B5E;--line:#E4DCC9;--card:#FFFFFF;--tint:#EDF5EA;--focus:#2E7D4F;
+--accent:#1F5436;--accent-tint:#EDF5EA;--accent-line:#D8E6D2;
+--shadow-sm:0 1px 2px rgba(20,53,31,.06),0 6px 16px -8px rgba(20,53,31,.14);
+--shadow-lg:0 2px 4px rgba(20,53,31,.05),0 24px 48px -16px rgba(20,53,31,.28);
+--r-lg:20px;--r-md:16px;--r-sm:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+a{color:var(--green-link)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--green-deep);text-decoration:none}
+.logo span{color:var(--green-link)}
+nav a{margin-left:18px;text-decoration:none;font-size:15px;font-weight:600;color:var(--ink)}
+nav a:hover{color:var(--green-link);text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:44px 0 8px}
+.cluster{display:inline-block;background:var(--accent-tint);color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin:0 0 16px}
+h1{font-size:clamp(1.85rem,4.2vw,2.55rem);line-height:1.14;letter-spacing:-.015em;margin:0 0 12px;color:var(--green-deep)}
+h2{font-size:clamp(1.4rem,3vw,1.7rem);letter-spacing:-.01em;color:var(--green-deep);margin:0 0 10px}
+.lede{font-size:17.5px;color:#37463C;max-width:600px;margin:0 0 20px}
+.btn{display:inline-block;background:var(--green);color:#fff;padding:13px 26px;border-radius:var(--r-sm);text-decoration:none;font-weight:700;font-size:16px;box-shadow:var(--shadow-sm);transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+.btn:hover{background:var(--green-hover);transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+.btn.white{background:#fff;color:var(--green);box-shadow:var(--shadow-sm)}
+.btn.white:hover{background:var(--tint)}
+.cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0 4px}
+.hero-media{margin:0}
+.hero-media img{display:block;width:100%;height:100%;max-height:500px;object-fit:cover;object-position:top;border-radius:var(--r-lg);box-shadow:var(--shadow-lg)}
+section.block{padding:30px 0 4px;max-width:820px}
+section.block.wide{max-width:none}
+.sheet{background:#fff;border:1px solid #c9d4c6;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-lg);margin:18px 0 8px}
+.sheet .bar{background:#EDF5EA;padding:10px 14px;font-size:13px;font-weight:700;color:#1F6F43;border-bottom:1px solid #dbe5d8}
+.sheet table{border-collapse:collapse;width:100%;font-size:14px}
+.sheet th{background:#1F6F43;color:#fff;text-align:left;padding:9px 12px;font-weight:600;white-space:nowrap}
+.sheet td{border-top:1px solid #e3e8e0;padding:8px 12px;white-space:nowrap}
+.sheet tr.total td{font-weight:700;background:#EDF5EA}
+.pill{display:inline-block;padding:1px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.pill.paid{background:#dcefe0;color:#1F6F43}
+.pill.open{background:#fdf0d3;color:#8a6d1a}
+.pill.over{background:#fbe0e0;color:#a02c2c}
+.caption{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.howto-wrap{counter-reset:step}
+ol.howto{list-style:none;padding:0;margin:16px 0 0;max-width:820px}
+ol.howto li{counter-increment:step;position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px 18px 74px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+ol.howto li::before{content:counter(step);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.quote{background:#fff;border-left:4px solid var(--accent);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:14px 18px;font-size:15.5px;max-width:820px;margin:0 0 14px 74px;box-shadow:var(--shadow-sm)}
+ul.inside{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;max-width:1000px}
+ul.inside li{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;display:flex;gap:12px;box-shadow:var(--shadow-sm);font-size:15.5px}
+.check{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-tint);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px}
+.cta-band{background:var(--accent-tint);border:1px solid var(--accent-line);border-radius:var(--r-lg);padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0 4px;max-width:1000px}
+.cta-band p{margin:0;font-weight:600;color:var(--green-deep)}
+.getbox{background:linear-gradient(135deg,#1F5436,#14351F);border-radius:var(--r-lg);padding:30px;margin:30px 0;max-width:820px;color:#EAF3EA;box-shadow:var(--shadow-lg)}
+.getbox h2{color:#fff;margin-top:0}
+.getbox .note{color:#C4D8C6}
+.optin{background:var(--card);border:1px dashed var(--green);border-radius:var(--r-lg);padding:20px 22px;margin:24px 0;max-width:560px;box-shadow:var(--shadow-sm)}
+.optin label{font-weight:700;display:block;margin-bottom:8px}
+.optin .row{display:flex;gap:8px;flex-wrap:wrap}
+.optin input{flex:1;min-width:200px;padding:11px;border:1px solid #b7c9b1;border-radius:var(--r-sm);font-size:15px}
+.optin button{background:var(--green);color:#fff;border:0;padding:11px 18px;border-radius:var(--r-sm);font-weight:700}
+.optin small{display:block;margin-top:8px;color:var(--muted)}
+.faq{max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.faq summary{font-weight:700;cursor:pointer;color:var(--green-deep);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;font-weight:800;color:var(--accent);line-height:1}
+.faq details[open ] summary::after{content:"–"}
+.faq details p{margin:10px 0 2px;color:#37463C}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 30px;font-size:14px;color:var(--muted);background:#fff}
+.note{font-size:14px;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+@media (max-width:860px){
+.hero{grid-template-columns:1fr;gap:26px;padding:32px 0 4px}
+.hero-media img{max-height:420px}
+.quote{margin-left:0}
+nav a{margin-left:12px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{transition:none!important}}
+
+/* ---- v2 upgrade: vendored fonts, logo lockup, motion, photo bands ---- */
+@font-face{font-family:'Inter';src:url('assets/fonts/inter-var-latin-ext.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';src:url('assets/fonts/inter-var-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-var-latin-ext.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-var-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+h1,h2{font-family:'Fraunces',Georgia,'Times New Roman',serif;font-weight:600}
+.logo{font-family:'Fraunces',Georgia,serif;display:inline-flex;align-items:center;gap:10px}
+.logo img{width:34px;height:34px;flex:none}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.btn:hover::after{left:140%}
+html.reveal-on .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease var(--d,0ms),transform .7s ease var(--d,0ms)}
+html.reveal-on .reveal.in{opacity:1;transform:none}
+.band{position:relative;border-radius:var(--r-lg);overflow:hidden;margin:30px 0 6px;box-shadow:var(--shadow-lg)}
+.band img{display:block;width:100%;height:300px;object-fit:cover}
+.band .band-cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(20,53,31,.85));color:#fff;padding:52px 26px 18px;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600}
+.band .band-cta{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(transparent,rgba(20,53,31,.88));padding:52px 26px 20px}
+.band .band-cta p{margin:0;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600;color:#fff}
+.faq-body{overflow:hidden;transition:height .35s ease}
+@media (prefers-reduced-motion:reduce){html.reveal-on .reveal{opacity:1;transform:none;transition:none}}
+</style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W3KSG76LVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-W3KSG76LVM');</script>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Sinking Funds Tracker Printable: Due Dates, Not Surprises (Free) — CentSheets">
+<meta property="og:description" content="A sinking funds tracker printable for the fridge, backed by a free spreadsheet with due dates, save-per-month, per-paycheck amounts, and a deposit log.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://centsheets-chi.vercel.app/sinking-funds-tracker-printable.html">
+<meta property="og:image" content="https://centsheets-chi.vercel.app/assets/img/hero-sinking-funds.jpg">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/logo/logo-mark.svg" alt="" width="34" height="34">Cent<span>Sheets</span></a>
+    <nav>
+      <a href="invoice-tracker.html">Invoice Tracker</a>
+      <a href="expense-bookkeeping-sheet.html">Bookkeeping Sheet</a>
+      <a href="paycheck-budget-template.html">Paycheck Budget</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="cluster">Personal money · Sinking funds</p>
+      <h1>Sinking Funds Tracker Printable: Every Future Bill, Pre-Funded</h1>
+      <p class="lede">A sinking funds tracker printable lists the expenses that always feel like emergencies — car repairs, Christmas, annual insurance — with a target and a due date for each. The free spreadsheet below does the maths: how much per month, how much per paycheck, and whether you are behind.</p>
+      <div class="cta-row">
+        <a class="btn" href="templates/sinking-funds-tracker.xlsx" download>Get the free sinking funds tracker</a>
+        <span class="note">Excel file · Opens in Google Sheets · Free · Yours to keep</span>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <img src="assets/img/hero-sinking-funds.jpg" width="1200" height="1800" fetchpriority="high" alt="Row of glass savings jars with coins on a kitchen shelf beside a notebook">
+    </figure>
+  </section>
+
+  <section class="block wide reveal">
+    <div class="sheet" role="img" aria-label="Preview table with example figures">
+      <div class="bar">Sinking funds — example from the free tracker</div>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Fund</th><th>Target</th><th>Saved</th><th>Save / Month</th></tr>
+        <tr><td>Car repairs (example)</td><td>$1,200.00</td><td>$450.00</td><td>$125.00</td></tr>
+        <tr><td>Christmas &amp; gifts (example)</td><td>$800.00</td><td>$320.00</td><td>$40.00</td></tr>
+        <tr><td>Annual insurance (example)</td><td>$960.00</td><td>$720.00</td><td>$80.00</td></tr>
+        <tr class="total"><td>Summary (5 funds)</td><td>$6,860.00</td><td>$2,990.00</td><td>$495.00</td></tr>
+      </table>
+      </div>
+    </div>
+    <p class="caption">Example funds from the free tracker, as of 23 Dec 2026. Monthly amounts come from each due date and update as you log deposits.</p>
+  </section>
+
+  <section class="block reveal">
+    <h2>The printable list that ends “unexpected” bills</h2>
+    <p>Most money emergencies are calendar events in disguise. The car will need repairs, December will arrive, insurance will renew. A sinking funds tracker printable makes those dates visible months early, with a target amount beside each one. Once the list exists, the only question left is arithmetic: how much per month gets each fund to its target by its due date?</p>
+    <p>That is exactly what the free spreadsheet calculates. Enter the fund, target, amount already saved, and due date; it works out months left, save-per-month, and a per-paycheck amount for biweekly pay. In the example, five funds totalling $6,860 with $2,990 already saved need one combined transfer of $495 a month. One transfer, every payday, replaces five future panics.</p>
+  </section>
+  <section class="block reveal">
+    <h2>Due dates are the whole trick</h2>
+    <p>Older sinking fund sheets asked you to type “months left” by hand, which went stale immediately. This tracker takes the due date and computes months left itself, so the monthly amount is always current. A fund due soon with little saved shows a bigger monthly number and a Behind status; a funded goal drops to $0 and stops asking for money.</p>
+    <p>Worked example: a $720 car insurance bill due 15 March 2027 with $500 saved as of 1 November 2026 has four months left, so the tracker asks for $55 a month. That is the sinking funds tracker printable idea in one line — a scary annual bill becomes a small, dated, monthly amount you can actually plan around.</p>
+  </section>
+  <section class="block reveal">
+    <h2>The deposit log keeps the printable honest</h2>
+    <p>Paper trackers fail when deposits are not recorded and the “saved” figure becomes a guess. The spreadsheet includes a deposit log: date, fund, deposit or withdrawal, amount. Saved totals update from the log, duplicate fund names are flagged before they can double-count, and withdrawals beyond what a fund holds are called out instead of silently going negative.</p>
+    <p>Your sinking funds tracker printable on the fridge can then be updated from real numbers once a month: fund, target, saved, progress. Watching progress bars fill on paper while the spreadsheet guards the arithmetic is the best of both — motivation you can see, maths you can trust.</p>
+  </section>
+  <section class="block reveal">
+    <h2>Which funds to start with</h2>
+    <p>Start with three to five predictable expenses with firm dates or near-certain costs: annual insurance, car repairs and registration, Christmas and gifts, a holiday, home repairs. Give a cost its own fund when it is roughly $100 a year or more, or when the date is fixed; smaller irregular costs can share one catch-all fund so the monthly transfer stays manageable.</p>
+    <p>Keep sinking funds separate from your emergency fund. Emergencies are for true unknowns; sinking funds are for known future spending. Mixing them is how a planned holiday quietly eats the job-loss buffer. The tracker keeps the list explicit so each pound or dollar has one named job.</p>
+  </section>
+  <section class="block reveal">
+    <h2>When a fund falls behind</h2>
+    <p>Behind status is information, not failure. You have three honest options: raise the monthly amount, move the target down, or accept a smaller version of the expense. What does not work is leaving the old monthly amount in place and hoping December is kind. Because the tracker recomputes from the due date, a missed month automatically raises the required amount — the sinking funds tracker printable stays truthful even when the plan slips.</p>
+    <p>After a fund is spent, type the next due date for recurring costs like insurance or Christmas and the cycle restarts. The tracker does not auto-repeat dates, deliberately: you confirm the new target and date each year, which keeps the list matched to real life.</p>
+  </section>
+
+  <section class="block wide reveal">
+    <h2>What you get free</h2>
+    <ul class="inside">
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Due-date maths</b> — months left, save-per-month, and per-paycheck amounts computed for you.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Deposit log</b> — saved totals update from dated deposits and withdrawals.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Status flags</b> — Funded, Past due, Behind, and duplicate-name warnings.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Up to 20 funds</b> — one summary transfer amount for payday.</span></li>
+    </ul>
+    <div class="cta-band">
+      <p>Excel file · Opens in Google Sheets · Free · Yours to keep</p>
+      <a class="btn" href="#get-template">Get the free sinking funds tracker</a>
+    </div>
+  </section>
+
+  <section class="getbox reveal" id="get-template">
+    <h2>Get the free sinking funds tracker</h2>
+    <p>Download the free sinking funds tracker as an Excel file — upload it to Google Drive and open with Google Sheets, or use it in Excel. Add targets and due dates, log deposits, and make one monthly transfer that covers every fund.</p>
+    <a class="btn white" href="templates/sinking-funds-tracker.xlsx" download>Get the free sinking funds tracker</a>
+    <p class="note">No sign-up, no email wall — this page itself does not collect any information.</p>
+  </section>
+
+  <section class="faq reveal">
+    <h2>Quick questions</h2>
+    <details><summary>Is there a printable PDF?</summary>
+    <p>The free download is the spreadsheet tracker. Print its summary or copy the fund list onto paper for the fridge; the spreadsheet keeps the due-date maths and deposit log accurate.</p></details>
+    <details><summary>Sinking fund vs emergency fund?</summary>
+    <p>Emergency fund covers true unknowns. Sinking funds cover known future expenses with a date and a price. Keep them separate so planned spending never eats the safety buffer.</p></details>
+    <details><summary>How many funds should I start with?</summary>
+    <p>Three to five predictable ones. Too many tiny funds dilutes the monthly transfer; add more as income allows.</p></details>
+    <details><summary>Does it work in Google Sheets?</summary>
+    <p>Yes — upload the .xlsx to Drive and open with Sheets, or use it in Excel as downloaded.</p></details>
+  </section>
+
+  <section class="block reveal">
+    <h2>Keep going</h2>
+    <p>Related free templates and guides: <a href="sinking-funds-tracker.html">Sinking Funds Tracker Template</a> · <a href="january-paycheck-budget.html">January Paycheck Budget</a> · <a href="debt-payoff-tracker-printable.html">Debt Payoff Tracker Printable</a> · <a href="weekly-budget-planner.html">Weekly Budget Planner</a>.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    CentSheets · Free spreadsheet templates for money &amp; small business ·
+    <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="editorial-policy.html">Editorial policy</a> · <a href="ai-policy.html">AI policy</a> · <a href="image-credits.html">Image credits</a> · <a href="privacy.html">Privacy</a><br>
+    Templates are bookkeeping and budgeting aids, not financial or tax advice.
+  </div>
+</footer>
+<script src="assets/js/ui.js" defer></script>
+</body>
+</html>

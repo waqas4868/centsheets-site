@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Tracker Printable + Spreadsheet (Free Download) — CentSheets</title>
+<meta name="description" content="An expense tracker printable for daily spending, plus a free spreadsheet with category totals — see where the money actually went, no sign-up.">
+<style>
+:root{
+--green:#1F5436;--green-deep:#14351F;--green-link:#1F6F43;--green-hover:#185A36;
+--cream:#FAF7F0;--ink:#22302A;--muted:#5A6B5E;--line:#E4DCC9;--card:#FFFFFF;--tint:#EDF5EA;--focus:#2E7D4F;
+--accent:#1F5436;--accent-tint:#EDF5EA;--accent-line:#D8E6D2;
+--shadow-sm:0 1px 2px rgba(20,53,31,.06),0 6px 16px -8px rgba(20,53,31,.14);
+--shadow-lg:0 2px 4px rgba(20,53,31,.05),0 24px 48px -16px rgba(20,53,31,.28);
+--r-lg:20px;--r-md:16px;--r-sm:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+a{color:var(--green-link)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--green-deep);text-decoration:none}
+.logo span{color:var(--green-link)}
+nav a{margin-left:18px;text-decoration:none;font-size:15px;font-weight:600;color:var(--ink)}
+nav a:hover{color:var(--green-link);text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:44px 0 8px}
+.cluster{display:inline-block;background:var(--accent-tint);color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin:0 0 16px}
+h1{font-size:clamp(1.85rem,4.2vw,2.55rem);line-height:1.14;letter-spacing:-.015em;margin:0 0 12px;color:var(--green-deep)}
+h2{font-size:clamp(1.4rem,3vw,1.7rem);letter-spacing:-.01em;color:var(--green-deep);margin:0 0 10px}
+.lede{font-size:17.5px;color:#37463C;max-width:600px;margin:0 0 20px}
+.btn{display:inline-block;background:var(--green);color:#fff;padding:13px 26px;border-radius:var(--r-sm);text-decoration:none;font-weight:700;font-size:16px;box-shadow:var(--shadow-sm);transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+.btn:hover{background:var(--green-hover);transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+.btn.white{background:#fff;color:var(--green);box-shadow:var(--shadow-sm)}
+.btn.white:hover{background:var(--tint)}
+.cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0 4px}
+.hero-media{margin:0}
+.hero-media img{display:block;width:100%;height:100%;max-height:500px;object-fit:cover;object-position:top;border-radius:var(--r-lg);box-shadow:var(--shadow-lg)}
+section.block{padding:30px 0 4px;max-width:820px}
+section.block.wide{max-width:none}
+.sheet{background:#fff;border:1px solid #c9d4c6;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-lg);margin:18px 0 8px}
+.sheet .bar{background:#EDF5EA;padding:10px 14px;font-size:13px;font-weight:700;color:#1F6F43;border-bottom:1px solid #dbe5d8}
+.sheet table{border-collapse:collapse;width:100%;font-size:14px}
+.sheet th{background:#1F6F43;color:#fff;text-align:left;padding:9px 12px;font-weight:600;white-space:nowrap}
+.sheet td{border-top:1px solid #e3e8e0;padding:8px 12px;white-space:nowrap}
+.sheet tr.total td{font-weight:700;background:#EDF5EA}
+.pill{display:inline-block;padding:1px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.pill.paid{background:#dcefe0;color:#1F6F43}
+.pill.open{background:#fdf0d3;color:#8a6d1a}
+.pill.over{background:#fbe0e0;color:#a02c2c}
+.caption{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.howto-wrap{counter-reset:step}
+ol.howto{list-style:none;padding:0;margin:16px 0 0;max-width:820px}
+ol.howto li{counter-increment:step;position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px 18px 74px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+ol.howto li::before{content:counter(step);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.quote{background:#fff;border-left:4px solid var(--accent);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:14px 18px;font-size:15.5px;max-width:820px;margin:0 0 14px 74px;box-shadow:var(--shadow-sm)}
+ul.inside{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;max-width:1000px}
+ul.inside li{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;display:flex;gap:12px;box-shadow:var(--shadow-sm);font-size:15.5px}
+.check{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-tint);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px}
+.cta-band{background:var(--accent-tint);border:1px solid var(--accent-line);border-radius:var(--r-lg);padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0 4px;max-width:1000px}
+.cta-band p{margin:0;font-weight:600;color:var(--green-deep)}
+.getbox{background:linear-gradient(135deg,#1F5436,#14351F);border-radius:var(--r-lg);padding:30px;margin:30px 0;max-width:820px;color:#EAF3EA;box-shadow:var(--shadow-lg)}
+.getbox h2{color:#fff;margin-top:0}
+.getbox .note{color:#C4D8C6}
+.optin{background:var(--card);border:1px dashed var(--green);border-radius:var(--r-lg);padding:20px 22px;margin:24px 0;max-width:560px;box-shadow:var(--shadow-sm)}
+.optin label{font-weight:700;display:block;margin-bottom:8px}
+.optin .row{display:flex;gap:8px;flex-wrap:wrap}
+.optin input{flex:1;min-width:200px;padding:11px;border:1px solid #b7c9b1;border-radius:var(--r-sm);font-size:15px}
+.optin button{background:var(--green);color:#fff;border:0;padding:11px 18px;border-radius:var(--r-sm);font-weight:700}
+.optin small{display:block;margin-top:8px;color:var(--muted)}
+.faq{max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.faq summary{font-weight:700;cursor:pointer;color:var(--green-deep);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;font-weight:800;color:var(--accent);line-height:1}
+.faq details[open ] summary::after{content:"–"}
+.faq details p{margin:10px 0 2px;color:#37463C}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 30px;font-size:14px;color:var(--muted);background:#fff}
+.note{font-size:14px;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+@media (max-width:860px){
+.hero{grid-template-columns:1fr;gap:26px;padding:32px 0 4px}
+.hero-media img{max-height:420px}
+.quote{margin-left:0}
+nav a{margin-left:12px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{transition:none!important}}
+
+/* ---- v2 upgrade: vendored fonts, logo lockup, motion, photo bands ---- */
+@font-face{font-family:'Inter';src:url('assets/fonts/inter-var-latin-ext.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';src:url('assets/fonts/inter-var-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-var-latin-ext.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-var-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+h1,h2{font-family:'Fraunces',Georgia,'Times New Roman',serif;font-weight:600}
+.logo{font-family:'Fraunces',Georgia,serif;display:inline-flex;align-items:center;gap:10px}
+.logo img{width:34px;height:34px;flex:none}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.btn:hover::after{left:140%}
+html.reveal-on .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease var(--d,0ms),transform .7s ease var(--d,0ms)}
+html.reveal-on .reveal.in{opacity:1;transform:none}
+.band{position:relative;border-radius:var(--r-lg);overflow:hidden;margin:30px 0 6px;box-shadow:var(--shadow-lg)}
+.band img{display:block;width:100%;height:300px;object-fit:cover}
+.band .band-cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(20,53,31,.85));color:#fff;padding:52px 26px 18px;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600}
+.band .band-cta{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(transparent,rgba(20,53,31,.88));padding:52px 26px 20px}
+.band .band-cta p{margin:0;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:600;color:#fff}
+.faq-body{overflow:hidden;transition:height .35s ease}
+@media (prefers-reduced-motion:reduce){html.reveal-on .reveal{opacity:1;transform:none;transition:none}}
+</style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W3KSG76LVM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-W3KSG76LVM');</script>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Expense Tracker Printable + Spreadsheet (Free Download) — CentSheets">
+<meta property="og:description" content="An expense tracker printable for daily spending, plus a free spreadsheet with category totals — see where the money actually went, no sign-up.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://centsheets-chi.vercel.app/expense-tracker-printable.html">
+<meta property="og:image" content="https://centsheets-chi.vercel.app/images/bookkeeping-desk.jpg">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/logo/logo-mark.svg" alt="" width="34" height="34">Cent<span>Sheets</span></a>
+    <nav>
+      <a href="invoice-tracker.html">Invoice Tracker</a>
+      <a href="expense-bookkeeping-sheet.html">Bookkeeping Sheet</a>
+      <a href="paycheck-budget-template.html">Paycheck Budget</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="cluster">Personal money · Expenses</p>
+      <h1>Expense Tracker Printable: Write It Down, See the Pattern</h1>
+      <p class="lede">An expense tracker printable works on the oldest principle in budgeting: spending you write down behaves differently. Print the free sheet for daily capture, then let the companion spreadsheet total your categories so the pattern is impossible to unsee.</p>
+      <div class="cta-row">
+        <a class="btn" href="templates/expense-tracker-printable.pdf" download>Get the free expense tracker printable</a>
+        <span class="note">Printable PDF · Free · No sign-up · Spreadsheet below too</span>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <img src="images/bookkeeping-desk.jpg" width="1200" height="1800" fetchpriority="high" alt="Desk with receipts, a notebook, and a calculator for tracking expenses">
+    </figure>
+  </section>
+
+  <section class="block wide reveal">
+    <div class="sheet" role="img" aria-label="Preview table with example figures">
+      <div class="bar">Expense categories — example from the free spreadsheet</div>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Measure</th><th>Example</th></tr>
+        <tr><td>Expenses logged</td><td>7</td></tr>
+        <tr><td>Total spent</td><td>$227.63</td></tr>
+        <tr><td>Biggest category: Groceries</td><td>$127.65</td></tr>
+        <tr class="total"><td>Groceries share of spending</td><td>56%</td></tr>
+      </table>
+      </div>
+    </div>
+    <p class="caption">Example figures from the free expense tracker spreadsheet. Category totals update as you log spending.</p>
+  </section>
+
+  <section class="block reveal">
+    <h2>Why paper first, spreadsheet second</h2>
+    <p>The moment of spending is when tracking usually dies: an app to open, a login, a category to pick. An expense tracker printable on the fridge or in a notebook removes every step except writing one line — date, what, how much. Capture gets honest because capture gets easy.</p>
+    <p>Paper alone, though, cannot total categories. That is the spreadsheet's job. Once a week, transfer the printable's lines into the free expense tracker spreadsheet and category totals appear automatically. In the example, seven expenses total $227.63 and groceries alone are $127.65 — 56% of spending. You cannot fix a pattern you have never seen totalled.</p>
+  </section>
+  <section class="block reveal">
+    <h2>Categories: few enough to use, enough to matter</h2>
+    <p>Category lists fail at both extremes. Thirty categories mean every purchase needs a decision; three categories hide everything. The spreadsheet uses a short dropdown list — groceries, eating out, transport, bills, household, personal, other — because an expense tracker printable habit survives on speed. If a category never gets used, merge it; if “other” grows past a fifth of spending, it is hiding a real category that deserves a name.</p>
+    <p>Keep business and personal spending in separate trackers if you are self-employed. Mixing them makes both pictures useless and tax time miserable; the bookkeeping sheet in the related links exists for the business side.</p>
+  </section>
+  <section class="block reveal">
+    <h2>The weekly ten-minute review</h2>
+    <p>Pick one fixed moment — Sunday coffee, Friday lunch — and do three things: transfer the week's printable lines, read the category totals, and choose one adjustment for next week. One adjustment, not five. “Eating out twice instead of four times” beats a vow to transform everything, because it survives contact with a busy week.</p>
+    <p>Compare categories month to month rather than judging single purchases. Groceries at 56% of a small example week means little; groceries climbing three months running while income is flat means something. An expense tracker printable plus spreadsheet gives you that trend without any app subscription.</p>
+  </section>
+  <section class="block reveal">
+    <h2>Printable, spreadsheet, or both?</h2>
+    <p>Use the printable if phones distract you or spending happens in cash. Use the spreadsheet alone if you prefer typing and want totals instantly. Use both if capture and analysis happen in different places — paper during the day, spreadsheet at the weekly review. All three routes are free here: the PDF printable downloads from the button above, and the spreadsheet is linked below and on the template page.</p>
+    <p>What matters is not the medium but the loop: capture daily, total weekly, adjust once. An expense tracker printable that gets filled in beats a sophisticated system abandoned by February, every single time.</p>
+  </section>
+  <section class="block reveal">
+    <h2>From tracking to budgeting</h2>
+    <p>Tracking tells you where money went; budgeting decides where it goes next. After four to six weeks of expense data, your category averages become a realistic budget instead of a fantasy one. Feed those averages into the monthly budget or paycheck budget template and the plan finally matches your actual life.</p>
+    <p>That sequence — observe first, plan second — is why this expense tracker printable exists as its own page. Most budgets fail because they were written from hope. Yours can be written from evidence.</p>
+  </section>
+
+  <section class="block wide reveal">
+    <h2>What you get free</h2>
+    <ul class="inside">
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Printable PDF</b> — daily capture sheet, free to print as often as you like.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Companion spreadsheet</b> — 200-row log with automatic category totals.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Category dropdown</b> — consistent names, trustworthy totals.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>No sign-up</b> — both files download directly.</span></li>
+    </ul>
+    <div class="cta-band">
+      <p>Printable PDF · Free · No sign-up · Spreadsheet below too</p>
+      <a class="btn" href="#get-template">Get the free expense tracker printable</a>
+    </div>
+  </section>
+
+  <section class="getbox reveal" id="get-template">
+    <h2>Get the free expense tracker printable</h2>
+    <p>Download the free expense tracker printable PDF above, and get the companion spreadsheet from the expense tracker template page linked below. Print for daily capture; total categories weekly in the spreadsheet.</p>
+    <a class="btn white" href="templates/expense-tracker-printable.pdf" download>Get the free expense tracker printable</a>
+    <p class="note">No sign-up, no email wall — this page itself does not collect any information.</p>
+  </section>
+
+  <section class="faq reveal">
+    <h2>Quick questions</h2>
+    <details><summary>Is the printable really free?</summary>
+    <p>Yes — the PDF downloads directly with no sign-up and no email wall. Print as many copies as you need.</p></details>
+    <details><summary>Do I need the spreadsheet too?</summary>
+    <p>Only for category totals and trends. Paper captures; the spreadsheet analyses. Many people use both, some use just one.</p></details>
+    <details><summary>How long should I track before budgeting?</summary>
+    <p>Four to six weeks gives category averages you can build a realistic budget from.</p></details>
+    <details><summary>Can I use it for business expenses?</summary>
+    <p>Keep business spending separate — use the bookkeeping sheet for that so both pictures stay clean.</p></details>
+  </section>
+
+  <section class="block reveal">
+    <h2>Keep going</h2>
+    <p>Related free templates and guides: <a href="expense-tracker-google-sheets.html">Expense Tracker Google Sheets Template</a> · <a href="expense-bookkeeping-sheet.html">Expense & Bookkeeping Sheet</a> · <a href="monthly-budget-template.html">Monthly Budget Template</a> · <a href="january-paycheck-budget.html">January Paycheck Budget</a>.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    CentSheets · Free spreadsheet templates for money &amp; small business ·
+    <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="editorial-policy.html">Editorial policy</a> · <a href="ai-policy.html">AI policy</a> · <a href="image-credits.html">Image credits</a> · <a href="privacy.html">Privacy</a><br>
+    Templates are bookkeeping and budgeting aids, not financial or tax advice.
+  </div>
+</footer>
+<script src="assets/js/ui.js" defer></script>
+</body>
+</html>
